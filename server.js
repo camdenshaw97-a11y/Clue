@@ -45,6 +45,9 @@ const MAX_PLAYERS = 6;                 // one per suspect
 const MIN_PLAYERS = 2;
 const BOT_NAMES = ['SLEUTH', 'GUMSHOE', 'HUNCH', 'ALIBI', 'MOTIVE', 'TRACER'];
 const BOT_MS = 1300;                   // a bot thinks this long before it does anything
+// Bot difficulty, set per bot on the TV: 1 Rookie, 2 Easy, 3 Normal (the old Casual), 4 Hard (the old Sharp), 5 Expert.
+const BOT_LEVELS = 5, BOT_LEVEL_DEFAULT = 3;
+const botLevel = v => { const n = Math.round(Number(v)); return n >= 1 && n <= BOT_LEVELS ? n : BOT_LEVEL_DEFAULT; };
 const DICE_CHOICES = [2, 1];           // two dice (today's edition) or one die (the vintage classic)
 const NOTE_CHOICES = ['basic', 'full', 'off'];
 const TURN_CHOICES = [0, 60, 90, 120]; // a clock for each move and each card to show (0 = no clock)
@@ -244,7 +247,7 @@ const wthe = (room, i) => Boards.weaponThe(themeOf(room), i);
 function packRoom(room, lean, kind) {
   const data = {
     v: BACKUP_V, at: Date.now(), kind: kind || 'backup', code: room.code, adminToken: room.adminToken,
-    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: !!p.bot })),
+    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined })),
     order: room.order, settings: room.settings, custom: room.custom, chats: lean ? {} : room.chats,
     game: room.game, fxSeq: room.fxSeq
   };
@@ -299,7 +302,7 @@ function hydrateRoom(d, code, opts) {
   };
   const hold = Date.now() + SEAT_HOLD_MS;
   for (const p of d.players) {
-    if (p.bot) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: true, connected: true, ws: null, hold: 0, goneAt: 0 });
+    if (p.bot) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: true, level: botLevel(p.level), connected: true, ws: null, hold: 0, goneAt: 0 });
     else room.players.set(p.id, { id: p.id, token: opts.freshTokens ? rid() : p.token, name: p.name, suspect: p.suspect, connected: false, ws: null, hold: opts.freshTokens ? 0 : hold, goneAt: Date.now(), waitingFor: true });
   }
   const g = room.game;
@@ -854,7 +857,7 @@ function addBot(room) {
   if (room.game || seats(room).length >= MAX_PLAYERS) return;
   const used = new Set([...room.players.values()].map(p => p.name));
   const name = BOT_NAMES.find(n => !used.has(n)) || ('BOT ' + crypto.randomInt(100, 999));
-  const p = { id: rid(6), token: rid(), name, suspect: freeSuspect(room), bot: true, connected: true, ws: null, hold: 0, goneAt: 0 };
+  const p = { id: rid(6), token: rid(), name, suspect: freeSuspect(room), bot: true, level: BOT_LEVEL_DEFAULT, connected: true, ws: null, hold: 0, goneAt: 0 };
   room.players.set(p.id, p);
   room.order.push(p.id);
   fx(room, 'joined', { name: p.name, pid: p.id, bot: true });
@@ -868,7 +871,10 @@ const isBot = (room, id) => { const p = room.players.get(id); return !!(p && p.b
  * hold one of those three). Returns the holder of every card it can pin down ('env' for the case
  * file).
  */
-function deduce(g, me, casual) {
+// mode: 'rookie' (only their own hand and the cards shown to them), 'casual' (also who passed on
+// their own suggestions) or 'sharp' (the whole table).
+function deduce(g, me, mode) {
+  const casual = mode === 'casual' || mode === 'rookie', rookie = mode === 'rookie';
   const ids = g.order, has = {}, not = {};
   for (const id of ids) not[id] = new Set();
   const own = g.hands[me];
@@ -877,7 +883,7 @@ function deduce(g, me, casual) {
   for (const x of g.revealed) has[x.c] = x.from;
   for (const s of P(g, me).seen) has[s.card] = s.from;
   const clauses = [];
-  for (const h of g.history) {
+  for (const h of rookie ? [] : g.history) {
     // A casual bot only pays attention to its own suggestions.
     if (casual && h.by !== me) continue;
     for (const id of h.passes) { not[id].add(h.s); not[id].add(h.w); not[id].add(h.r); }
@@ -887,7 +893,7 @@ function deduce(g, me, casual) {
     let changed = false;
     const give = (c, id) => { if (!has[c]) { has[c] = id; changed = true; } };
     for (const c of Object.keys(has)) if (has[c] !== 'env') for (const id of ids) if (id !== has[c] && !not[id].has(c)) { not[id].add(c); changed = true; }
-    for (const id of ids) {
+    for (const id of rookie ? [] : ids) {
       const held = Boards.CARDS.filter(c => has[c] === id).length;
       if (held >= g.handSize[id]) for (const c of Boards.CARDS) if (has[c] !== id && !not[id].has(c)) { not[id].add(c); changed = true; }
     }
@@ -905,6 +911,7 @@ function deduce(g, me, casual) {
     }
     if (!changed) break;
   }
+  Object.defineProperty(has, 'not', { value: not });   // kept out of Object.keys(has)
   return has;
 }
 
@@ -948,7 +955,8 @@ function botTick(room) {
     show(room, p, again || pick(cards));
     return true;
   }
-  const has = deduce(g, id, g.bots === 'casual'), env = envOf(has), t = g.turn, at = myPawn(g, id);
+  const lv = botLevel(p.level);
+  const has = deduce(g, id, lv === 1 ? 'rookie' : lv <= 3 ? 'casual' : 'sharp'), env = envOf(has), t = g.turn, at = myPawn(g, id);
   if (env.S && env.W && env.R) {
     accuse(room, p, Boards.cardIndex(env.S), Boards.cardIndex(env.W), Boards.cardIndex(env.R));
     return true;
@@ -964,7 +972,9 @@ function botTick(room) {
     const opts = t.opts.filter(o => o.steps != null && (o.reach || o.path.length));
     const good = opts.filter(o => useful(o.r));
     const inNow = good.filter(o => o.reach).sort((a, b) => a.steps - b.steps)[0];
-    const target = inNow || good.sort((a, b) => a.steps - b.steps)[0] || opts.sort((a, b) => a.steps - b.steps)[0];
+    let target = inNow || good.sort((a, b) => a.steps - b.steps)[0] || opts.sort((a, b) => a.steps - b.steps)[0];
+    // Rookie and Easy bots sometimes wander off to a room that tells them nothing new.
+    if (opts.length && crypto.randomInt(100) < [0, 40, 20, 0, 0, 0][lv]) target = pick(opts);
     if (target) { go(room, p, target.r); return true; }
   }
   nextTurn(room);
@@ -972,14 +982,22 @@ function botTick(room) {
 }
 
 function botSuggest(room, p, has, env) {
-  const g = room.game, mine = g.hands[p.id];
+  const g = room.game, mine = g.hands[p.id], lv = botLevel(p.level);
+  // An Expert names the unknown card the fewest other players could be holding (the likeliest culprit).
+  const likeliest = list => {
+    if (lv < 5 || !has.not || list.length < 2) return pick(list);
+    const could = c => g.order.filter(id => !has.not[id].has(c)).length;
+    const best = Math.min(...list.map(could));
+    return pick(list.filter(c => could(c) === best));
+  };
   const choose = k => {
     if (env[k]) return env[k];                       // known: use it to pin down the others
     const unknown = Boards.CARDS.filter(c => c[0] === k && !has[c]);
     // Now and then a bot names one of its own cards to throw everyone off.
     const bluff = mine.filter(c => c[0] === k);
-    if (bluff.length && crypto.randomInt(100) < 10 + nerve(p.id, 'bluff') * 15) return pick(bluff);
-    return unknown.length ? pick(unknown) : pick(Boards.CARDS.filter(c => c[0] === k));
+    const bluffP = (10 + nerve(p.id, 'bluff') * 15) * [0, 2, 1.4, 1, 0.7, 0.3][lv];
+    if (bluff.length && crypto.randomInt(100) < bluffP) return pick(bluff);
+    return unknown.length ? likeliest(unknown) : pick(Boards.CARDS.filter(c => c[0] === k));
   };
   suggest(room, p, Boards.cardIndex(choose('S')), Boards.cardIndex(choose('W')));
 }
@@ -1011,6 +1029,7 @@ function adminAction(room, m) {
       return;
     }
     case 'addBot': if (!g) addBot(room); return;
+    case 'botLevel': { const x = room.players.get(m.id); if (x && x.bot) x.level = botLevel(m.level); return; }
     case 'removeBot': {
       if (g) return;
       const bots = seats(room).map(id => room.players.get(id)).filter(x => x.bot);
@@ -1034,7 +1053,7 @@ function adminAction(room, m) {
 
 function publicState(room) {
   const g = room.game;
-  const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected, suspect: p.suspect, bot: !!p.bot } : null; };
+  const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected, suspect: p.suspect, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined } : null; };
   const t = themeOf(room);
   const s = {
     code: room.code,

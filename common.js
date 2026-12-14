@@ -7,7 +7,7 @@
   // Change this to rename the game everywhere.
   F.TITLE = 'FRIEND CLUE';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.4.1';
+  F.VERSION = '1.5.0';
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {

@@ -16,8 +16,9 @@ ones.
    its suspect.
 3. Short a few people? **+ Add a bot** on the TV. Bots walk, suggest, show cards and accuse like
    anyone else, and keep a proper notebook.
-4. On the TV, pick the board, the dice, how much the notebook fills itself in, how sharp the bots
-   are and (if you want one) a turn clock. Press **Start the game** on the TV, or the first player
+4. On the TV, pick the board, the dice, how much the notebook fills itself in and
+   (if you want one) a turn clock. Each bot has its own difficulty slider (Rookie to Expert) on
+   its row in the player list. Press **Start the game** on the TV, or the first player
    to join can start it from their phone.
 5. The TV tells the story of the murder while everyone looks at their cards. Then the first
    suspect plays first and it goes round to the left.

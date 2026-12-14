@@ -313,6 +313,10 @@ async function main() {
     for (let i = 0; i < n; i++) t3.send({ t: 'h', a: 'addBot' });
     t3.send({ t: 'h', a: 'settings', theme, bots: k % 2 ? 'casual' : 'sharp', dice: k === 2 ? 1 : 2 });
     await t3.until(s => s.players.length === n && s.settings.theme === theme);
+    // Every difficulty from Rookie to Expert gets a seat at some table.
+    t3.state.players.forEach((p, i) => t3.send({ t: 'h', a: 'botLevel', id: p.id, level: 1 + (i + k) % 5 }));
+    const lvOk = await t3.until(s => s.players.every((p, i) => p.level === 1 + (i + k) % 5));
+    if (k === 0) check('each bot keeps its own difficulty (Rookie to Expert)', !!lvOk);
     t3.send({ t: 'h', a: 'start' });
     const done = await t3.until(s => s.phase === 'gameOver', 60000);
     const g3 = done && t3.state.game;
