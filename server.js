@@ -19,6 +19,7 @@ const zlib = require('zlib');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const Boards = require('./boards');
+const Profiles = require('./profiles');
 
 const PORT = process.env.PORT || 3000;
 const PUB = __dirname;
@@ -247,7 +248,7 @@ const wthe = (room, i) => Boards.weaponThe(themeOf(room), i);
 function packRoom(room, lean, kind) {
   const data = {
     v: BACKUP_V, at: Date.now(), kind: kind || 'backup', code: room.code, adminToken: room.adminToken,
-    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined })),
+    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined, gnp: p.gnp || '' })),
     order: room.order, settings: room.settings, custom: room.custom, chats: lean ? {} : room.chats,
     game: room.game, fxSeq: room.fxSeq
   };
@@ -303,7 +304,7 @@ function hydrateRoom(d, code, opts) {
   const hold = Date.now() + SEAT_HOLD_MS;
   for (const p of d.players) {
     if (p.bot) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, suspect: p.suspect, bot: true, level: botLevel(p.level), connected: true, ws: null, hold: 0, goneAt: 0 });
-    else room.players.set(p.id, { id: p.id, token: opts.freshTokens ? rid() : p.token, name: p.name, suspect: p.suspect, connected: false, ws: null, hold: opts.freshTokens ? 0 : hold, goneAt: Date.now(), waitingFor: true });
+    else room.players.set(p.id, { id: p.id, token: opts.freshTokens ? rid() : p.token, name: p.name, suspect: p.suspect, gnp: p.gnp || '', connected: false, ws: null, hold: opts.freshTokens ? 0 : hold, goneAt: Date.now(), waitingFor: true });
   }
   const g = room.game;
   if (g && g.clock) {
@@ -765,6 +766,24 @@ function endGame(room, why, winner) {
   if (why === 'solved') log(room, pname(room, winner) + ' solved it! It was ' + said, 'win');
   else log(room, 'Nobody solved it. It was ' + said, 'win');
   fx(room, 'win', { pid: g.winner, why });
+  reportProfiles(room);
+}
+// Save the game to the stats of players who played as their Game Night profile. Whoever solves it
+// wins; if nobody does, nobody wins.
+function reportProfiles(room) {
+  const g = room.game;
+  if (!g || g.reported) return;
+  g.reported = true;
+  const ids = g.order.filter(id => room.players.has(id)), people = ids.map(id => room.players.get(id)).filter(p => !p.bot);
+  Profiles.report({
+    game: 'clue', room: room.code, kind: 'versus', bots: ids.some(id => room.players.get(id).bot), humans: people.length,
+    meta: { why: g.why || '', minutes: Math.round((g.played || 0) / 60000) },
+    players: people.map(p => {
+      const me = P(g, p.id), st = me.stats || {};
+      return { gnp: p.gnp, won: p.id === g.winner, place: p.id === g.winner ? 1 : undefined,
+        stats: { solved: p.id === g.winner ? 1 : 0, wrong_accusation: me.out ? 1 : 0, suggestions: st.suggest || 0, shown: st.shown || 0, steps: st.steps || 0 } };
+    })
+  });
 }
 
 function awards(room) {
@@ -1242,6 +1261,7 @@ function onMessage(ws, m) {
       room.order.push(p.id);
       fx(room, 'joined', { name: p.name, pid: p.id });
     }
+    p.gnp = Profiles.token(m.gnp) || p.gnp || '';
     attach(ws, room, p);
     send(ws, { t: 'joined', code: room.code, token: p.token, id: p.id });
     return pushAll(room);
@@ -1251,6 +1271,7 @@ function onMessage(ws, m) {
     const room = rooms.get(clean(m.code, 4).toUpperCase());
     const p = room && [...room.players.values()].find(x => x.token === m.token);
     if (!p) return send(ws, { t: 'error', code: 'noroom', msg: 'That game has ended.', wait: !room && justStarted() });
+    if (Profiles.token(m.gnp)) p.gnp = Profiles.token(m.gnp);
     attach(ws, room, p);
     send(ws, { t: 'joined', code: room.code, token: p.token, id: p.id });
     return pushAll(room);
