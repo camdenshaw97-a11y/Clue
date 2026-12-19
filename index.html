@@ -345,6 +345,7 @@
 <script src="/decor.js"></script>
 <script src="/icons.js"></script>
 <script src="/common.js"></script>
+<script src="/phones.js"></script>
 <script>
 (function () {
   'use strict';
@@ -528,7 +529,7 @@
       else { fresh = list.filter(function (e) { return e.seq > lastSeq; }); if (fresh.length) lastSeq = fresh[fresh.length - 1].seq; }
       // Keep notebook marks made on this phone that the server hasn't confirmed yet.
       if (pendingNotes.length && m.s.me && m.s.me.notes) pendingNotes.forEach(function (n) { var row = m.s.me.notes[n.c] || (m.s.me.notes[n.c] = {}); if (n.m) row[n.p] = n.m; else delete row[n.p]; });
-      S = m.s; me = S.me;
+      S = m.s; me = S.me; window.__S = S;
       render(fresh);
     }
   }
@@ -994,5 +995,6 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'chatIn') { e.preventDefault(); sendChat(); } });
 })();
 </script>
+<script>GNPhones({ key: 'clue', dock: '.view.on .top, .view.on .bar > :first-child' });</script>
 </body>
 </html>
