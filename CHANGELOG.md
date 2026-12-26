@@ -6,7 +6,7 @@ glance which version a screen is running.
 
 Times are Pacific.
 
-## 1.9.0 · December 25, 2026
+## 1.10.0 · December 26, 2026
 
 - **A new lobby**, in step with the newer games and in the same paper, brass and wax. The TV shows all six suspects with whoever is playing them, the game in four steps, and the case as tiles you click to change. The small print around the board is bigger.
 - **Admin controls.** Menu, then Admin controls, then the PIN (`ADMIN_PIN` on the server). Pause, skip the story, play or end a turn for someone, open the case file, make someone else captain, rename, kick, and block a name from coming back.
@@ -15,6 +15,16 @@ Times are Pacific.
 - **How close was everyone?** The last screen charts how many cards each detective still had to suspect after every suggestion, and says who had seen enough to name the killer, and when. History then shows which card was handed over each time.
 - Phones have a top bar with **How to play** and a menu, and a QR code and share button in the lobby. Leaving the game moved into the menu.
 - A kicked phone can no longer slip back in on its old key.
+
+## 1.9.0 · December 26, 2026
+
+**A walkthrough for first-time hosts**
+- The TV now walks people through the start, one step at a time: whoever is in charge scans in first, then everyone else joins,
+  and it says who has to tap start. It leaves by itself when the game starts.
+- On the phone in charge, a card says what to do next, with a start button when the game is ready.
+- "Skip the walkthrough" (TV) and "Hide" (phone) are remembered. A small button brings it back.
+- Opening the TV page on a phone now offers to set that phone up as the TV, full screen, from Game Night.
+- It is the same file, guide.js, in every game. It only reads the lobby and presses its buttons.
 
 ## 1.8.0 · December 19, 2026
 
