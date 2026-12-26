@@ -1,12 +1,12 @@
 {
   "name": "friend-clue",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "The classic murder-mystery board game played from your phones: the mansion on the TV, your cards and detective notebook on your phone.",
   "main": "server.js",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test/play.js"
+    "test": "node test/play.js && node test/admin.js"
   },
   "engines": {
     "node": ">=18"

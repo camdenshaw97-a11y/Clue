@@ -26,6 +26,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* the old names a few places still use */
   --red: var(--wax); --green: var(--has);
   --accent: var(--gold);
+  /* the menu, the sheets and the pause screen (party.js) */
+  --pt-ink: #050907; --pt-bg: #10201a; --pt-panel: #223a2f; --pt-edge: var(--rule); --pt-text: var(--cream); --pt-muted: var(--cream2);
+  --pt-hi: var(--gold2); --pt-hi-ink: var(--brass-ink); --pt-bad: #a11b28; --pt-display: var(--display); --pt-font: var(--serif); --pt-case: uppercase; --pt-r: 12px; --pt-br: 7px;
   /* type */
   --display: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
   --type: 'Special Elite', 'Courier New', Courier, monospace;

@@ -7,7 +7,7 @@
   // Change this to rename the game everywhere.
   F.TITLE = 'FRIEND CLUE';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.8.0';
+  F.VERSION = '1.9.0';
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {
@@ -358,6 +358,38 @@
   };
 
   // The game's mark: a magnifying glass over a question mark.
+  F.WORDS = '<span class="words">FRIEND CLUE</span>';
+
+  // The recap's chart: how many cards each detective still had to suspect, suggestion by suggestion,
+  // if they had used everything they saw and heard. Three left is one of each: case solved.
+  // w and h are the drawing's size, k scales the lettering (1 on a phone, 2 on the TV).
+  F.trailChart = function (s, w, h, k) {
+    var pts = (s.game && s.game.trail) || [], ids = s.game.order.filter(function (id) { return s.players.some(function (p) { return p.id === id; }); });
+    if (pts.length < 2 || !ids.length) return '';
+    var L = 34 * k, R = 96 * k, T = 12 * k, Bm = 26 * k, top = 18, n1 = pts[pts.length - 1].n;
+    var X = function (n) { return L + (w - L - R) * n / n1; }, Y = function (v) { return h - Bm - (h - T - Bm) * (v - 3) / (top - 3); };
+    var o = '<svg class="trail" viewBox="0 0 ' + w + ' ' + h + '" data-l="' + L + '" data-r="' + (w - R) + '" role="img" aria-label="Cards still under suspicion, by suggestion" font-family="Libre Baskerville, Georgia, serif" font-size="' + 11.5 * k + '">';
+    [3, 8, 13, 18].forEach(function (v) { o += '<path d="M' + L + ' ' + Y(v) + ' H' + (w - R) + '" stroke="' + (v === 3 ? '#e9c56e' : '#ffffff') + '" stroke-opacity="' + (v === 3 ? .8 : .13) + '" stroke-width="' + k + '"/><text x="' + (L - 8 * k) + '" y="' + (Y(v) + 4 * k) + '" text-anchor="end" fill="' + (v === 3 ? '#e9c56e' : '#c9b98f') + '">' + v + '</text>'; });
+    o += '<text x="' + L + '" y="' + (h - 5 * k) + '" fill="#c9b98f">The deal</text><text x="' + (w - R) + '" y="' + (h - 5 * k) + '" text-anchor="end" fill="#c9b98f">Suggestion ' + n1 + '</text>';
+    var ends = ids.map(function (id, i) {
+      var c = B.SUSPECT_COLORS[s.game.players[id].suspect].c1, last = pts[pts.length - 1].by[id], nudge = (i - (ids.length - 1) / 2) * 1.6 * k;   // so equal lines sit side by side
+      o += '<path d="M' + pts.map(function (q) { return X(q.n).toFixed(1) + ' ' + (Y(q.by[id]) + nudge).toFixed(1); }).join('L') + '" fill="none" stroke="' + c + '" stroke-width="' + 2.3 * k + '" stroke-linejoin="round"/><circle cx="' + X(n1) + '" cy="' + (Y(last) + nudge) + '" r="' + 4 * k + '" fill="' + c + '" stroke="#0b1510" stroke-width="' + 1.5 * k + '"/>';
+      return { y: Y(last) + nudge, c: c, name: s.players.filter(function (p) { return p.id === id; })[0].name };
+    }).sort(function (a, b) { return a.y - b.y; });
+    // Names that would sit on top of each other are nudged apart, then back up off the bottom.
+    var gap = 15 * k, i;
+    for (i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gap);
+    for (i = ends.length - 1; i >= 0; i--) ends[i].y = Math.min(ends[i].y, i === ends.length - 1 ? h - Bm : ends[i + 1].y - gap);
+    ends.forEach(function (e) { o += '<rect x="' + (w - R + 9 * k) + '" y="' + (e.y - 4 * k) + '" width="' + 8 * k + '" height="' + 8 * k + '" rx="' + 2 * k + '" fill="' + e.c + '"/><text x="' + (w - R + 21 * k) + '" y="' + (e.y + 4 * k) + '" fill="#f1e6c8">' + F.esc(e.name.length > 8 ? e.name.slice(0, 7) + '…' : e.name) + '</text>'; });
+    return o + '<path class="at" d="" stroke="#f1e6c8" stroke-width="' + k + '" stroke-dasharray="' + 3 * k + ' ' + 3 * k + '"/></svg>';
+  };
+  // Who had seen and heard enough to name the killer, and when.
+  F.crackedText = function (s) {
+    var c = s.game.cracked || {}, name = function (id) { var p = s.players.filter(function (x) { return x.id === id; })[0]; return p ? p.name : '?'; };
+    var got = s.game.order.filter(function (id) { return c[id] != null; }).sort(function (a, b) { return c[a] - c[b]; });
+    return got.length ? got.map(function (id) { return name(id) + (c[id] ? ' had enough to name it after suggestion ' + c[id] : ' could name it from the deal'); }).join('. ') + '.' : 'Nobody had seen enough to be certain.';
+  };
+
   F.LOGO = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="42" r="31" fill="#f4ead5" stroke="#1a0a06" stroke-width="5"/><circle cx="42" cy="42" r="31" fill="none" stroke="#c9a050" stroke-width="9"/><path d="M64 64l24 24" stroke="#1a0a06" stroke-width="17" stroke-linecap="round"/><path d="M64 64l24 24" stroke="#8e1420" stroke-width="10" stroke-linecap="round"/><text x="42" y="56" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="40" fill="#1d140c">?</text></svg>';
 
   /* ---- the board ---- */
@@ -394,7 +426,7 @@
 (function () {
   'use strict';
   var HUB = 'https://friendgamenight.onrender.com/';
-  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .top, .view.on .bar > :first-child', before: '', cls: '' };
+  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .bar-l', before: '', cls: '' };
   // phone/tv: top-left, top-center, top-right, bottom-left… for the loose button.
   // dock: selectors (comma = try in order) for a bar on the phone page to sit in; before: put it
   // in front of this child (else first); cls: the game's own small round button class.
