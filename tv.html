@@ -562,7 +562,7 @@
     } else if (m.t === 'state') {
       if (!S) busy(null);
       var fresh = freshFx(m.s);
-      S = m.s; gotAt = Date.now();
+      S = m.s; window.__S = S; gotAt = Date.now();
       render(fresh);
     }
   }
@@ -1030,5 +1030,6 @@
   if (urlCode && room && room.token) $('#btnResume').click();
 })();
 </script>
+<script src="/guide.js" data-id="clue"></script>
 </body>
 </html>
