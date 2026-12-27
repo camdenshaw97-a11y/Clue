@@ -66,45 +66,60 @@
   #start .saves .chip { color: var(--gold2); }
   #start .saves .chip.on { color: var(--brass-ink); }
 
-  /* ---- lobby ---- */
-  #lobby .head { position: absolute; left: 0; right: 0; top: 34px; text-align: center; }
-  #lobby .join { position: absolute; left: 60px; top: 170px; width: 620px; height: 860px; padding: 30px 36px; box-sizing: border-box; text-align: center; animation: riseIn .5s cubic-bezier(.2, .9, .3, 1) backwards; }
-  #lobby .join h3 { font: 400 44px var(--display); color: var(--ink); margin: 0 0 6px; letter-spacing: .05em; text-transform: uppercase; }
-  #lobby .join .qrbig { display: block; width: 330px; height: 330px; margin: 16px auto 14px; padding: 14px; box-sizing: border-box; background: #fff; border-radius: 6px; box-shadow: 0 0 0 3px var(--ink); }
-  #lobby .join .or { font: 400 22px/1.4 var(--type); letter-spacing: .04em; color: var(--ink2); margin-bottom: 4px; }
-  #lobby .join .or b { color: var(--ink); font-weight: 400; }
-  #lobby .code { display: flex; gap: 12px; justify-content: center; margin: 18px 0 0; }
-  #lobby .code span { animation: tileIn .45s cubic-bezier(.3, 1.3, .5, 1) .3s backwards; width: 104px; height: 124px; display: flex; align-items: center; justify-content: center; font: 400 92px/1 var(--display); color: var(--ink); background: linear-gradient(#fffdf6, #efe2c4); border-radius: 6px; box-shadow: 0 0 0 3px var(--ink), 0 6px 0 var(--rule), inset 0 -6px 0 #0000000f; padding-top: 6px; box-sizing: border-box; }
+  /* ---- lobby: the join sheet, the six suspects and who's playing them, the case ---- */
+  #lobby.on { display: flex; gap: 44px; padding: 46px 60px; box-sizing: border-box; align-items: stretch; }
+  #lobby .join { flex: none; width: 500px; padding: 40px 40px 34px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; animation: riseIn .5s cubic-bezier(.2, .9, .3, 1) backwards; }
+  #lobby .join h3 { font: 400 58px/1 var(--display); color: var(--ink); margin: 0; letter-spacing: .05em; }
+  #lobby .join .qrbig { display: block; width: 404px; height: 404px; margin: 26px 0 26px; padding: 14px; box-sizing: border-box; background: #fff; border-radius: 6px; box-shadow: 0 0 0 4px var(--ink); }
+  #lobby .join .or { font: 400 26px/1.45 var(--type); color: var(--ink2); }
+  #lobby .join .or b { color: var(--ink); font-weight: 400; overflow-wrap: anywhere; }
+  #lobby .code { display: flex; gap: 11px; justify-content: center; margin: 24px 0 0; }
+  #lobby .code span { animation: tileIn .45s cubic-bezier(.3, 1.3, .5, 1) .3s backwards; width: 94px; height: 118px; display: flex; align-items: center; justify-content: center; font: 400 90px/1 var(--display); color: var(--ink); background: linear-gradient(#fffdf6, #efe2c4); border-radius: 6px; box-shadow: 0 0 0 3px var(--ink), 0 6px 0 var(--rule); padding-top: 6px; box-sizing: border-box; }
   #lobby .code span:nth-child(2) { animation-delay: .38s; } #lobby .code span:nth-child(3) { animation-delay: .46s; } #lobby .code span:nth-child(4) { animation-delay: .54s; }
   @keyframes tileIn { from { opacity: 0; transform: rotateY(90deg); } }
-  #lobby .join .tip { margin-top: 30px; font: italic 22px/1.45 var(--serif); color: var(--ink2); }
-  #lobby .pods { position: absolute; left: 730px; top: 170px; width: 1130px; height: 278px; padding: 20px 30px; box-sizing: border-box; animation: riseIn .5s cubic-bezier(.2, .9, .3, 1) .08s backwards; overflow: hidden; }
-  #lobby .pods h4 { font: 400 40px/1.1 var(--display); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; color: var(--gold2); letter-spacing: .05em; }
-  #lobby .pods h4 small { font-size: 24px; color: var(--mist); letter-spacing: .04em; }
-  #lobby .pods h4 .bots { display: flex; gap: 8px; }
-  #lobby .pods ul { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; }
-  #lobby .pods li { list-style: none; font: 400 30px var(--display); letter-spacing: .04em; padding: 3px 18px 3px 6px; border-radius: 999px; background: #ffffff0f; display: flex; gap: 14px; align-items: center; transition: opacity .3s; transform-origin: 0 50%; animation: nameIn .5s cubic-bezier(.3, 1.5, .5, 1) backwards; white-space: nowrap; overflow: hidden; color: var(--cream); }
-  @keyframes nameIn { from { opacity: 0; transform: translateX(-40px) scale(.7); } 60% { color: var(--gold2); } }
-  #lobby .pods li .med { width: 44px; height: 44px; flex: none; font-size: 36px; }
-  #lobby .pods li span.as { font: italic 20px var(--serif); letter-spacing: 0; color: var(--cream2); overflow: hidden; text-overflow: ellipsis; }
-  #lobby .pods li .tag { font: 400 13px/1 var(--type); letter-spacing: .14em; padding: 5px 8px 3px; border-radius: 3px; background: var(--blue); color: #fff; }
-  #lobby .pods li.off { opacity: .45; }
-  #lobby .pods li .lvl { margin-left: auto; flex: none; display: flex; align-items: center; gap: 8px; }
-  #lobby .pods li .lvl b { width: 62px; font: 400 12px/1 var(--type); letter-spacing: .12em; color: var(--gold2); text-align: right; }
-  #lobby .pods li .lvl input { width: 96px; accent-color: var(--gold); cursor: pointer; }
-  #lobby .pods .none { color: var(--mist); font: italic 26px var(--serif); justify-content: center; padding: 50px 18px 0; background: none; grid-column: 1 / -1; list-style: none; animation: none; }
-  #lobby .setup { position: absolute; left: 730px; top: 470px; width: 1130px; height: 560px; padding: 18px 30px 22px; box-sizing: border-box; animation: riseIn .5s cubic-bezier(.2, .9, .3, 1) .16s backwards; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
-  #lobby .setup > * { flex: none; }
-  #lobby .setup h4 { font: 400 36px/1 var(--display); margin: 0; text-align: center; color: var(--ink); letter-spacing: .05em; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
-  .opt { display: flex; align-items: center; gap: 12px; min-height: 50px; }
-  .opt > label { width: 130px; flex: none; font: 400 16px/1.2 var(--type); letter-spacing: .12em; color: var(--wax2); }
-  .opt .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1; min-width: 0; }
-  .opt small { font: italic 15px/1.3 var(--serif); color: var(--ink3); flex: none; width: 250px; text-align: left; }
-  .story { margin: -2px 0 0 142px; font: italic 19px/1.35 var(--serif); color: var(--ink2); min-height: 52px; }
-  #lobby .setup .go { margin-top: auto; display: flex; align-items: center; gap: 22px; padding-top: 12px; border-top: 1px solid var(--rule); }
-  #lobby .setup .go .grow { flex: 1; min-width: 0; font: 400 20px/1.4 var(--type); letter-spacing: .02em; color: var(--ink2); }
-  #lobby .setup .go .btn { font-size: 38px; padding: 16px 48px 12px; flex: none; box-shadow: 0 6px 0 var(--brass-deep), inset 0 2px 0 #fff9; }
-  #lobby .setup .go .btn:active { box-shadow: 0 2px 0 var(--brass-deep), inset 0 2px 0 #fff9; }
+  #lobby .join .tip { margin-top: auto; font: italic 23px/1.4 var(--serif); color: var(--ink2); }
+  #lobby .main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  #lobby .hero { display: flex; align-items: center; gap: 28px; padding-top: 14px; }
+  #lobby .hero .mk { width: 128px; height: 128px; flex: none; filter: drop-shadow(0 8px 16px #000a); animation: logoBob 6s ease-in-out infinite; }
+  #lobby .hero b { display: block; font: 400 112px/1 var(--display); letter-spacing: .04em; color: #f4ead5; text-shadow: 0 5px 0 var(--wax2), 0 9px 0 #2a0a0e; }
+  #lobby .hero p { margin: 14px 0 0; font: italic 28px/1.3 var(--serif); color: var(--gold2); }
+  #lobby .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  #lobby .steps div { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 6px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--rule); font: 400 22px/1.25 var(--serif); color: var(--cream); }
+  #lobby .steps i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding-top: 4px; box-sizing: border-box; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #d8404e, var(--wax2)); color: var(--paper); font: 400 26px/1 var(--display); box-shadow: 0 3px 5px #0008; }
+  #lobby .pods h4 { font: 400 40px/1 var(--display); margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; color: var(--gold2); letter-spacing: .05em; }
+  #lobby .pods h4 .bots { display: flex; gap: 10px; }
+  #lobby .pods .chip { font: 400 20px/1 var(--type); padding: 12px 18px 9px; color: var(--gold2); }
+  #podList { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  #podList li { --c1: #888; --c2: #555; list-style: none; position: relative; height: 262px; box-sizing: border-box; padding: 18px 10px 0; text-align: center; border-radius: 8px; background: var(--paper-bg); color: var(--ink); box-shadow: inset 0 0 0 2px var(--paper-line), inset 0 10px 0 var(--c2), 0 12px 26px #0009; overflow: hidden; }
+  #podList li .med { width: 112px; height: 112px; font-size: 94px; margin-top: 8px; }
+  #podList li b { display: block; margin-top: 12px; font: 400 36px/1 var(--display); letter-spacing: .03em; white-space: nowrap; overflow: hidden; }
+  #podList li small { display: block; margin-top: 5px; font: italic 20px/1.2 var(--serif); color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #podList li.in { animation: seatIn .5s cubic-bezier(.3, 1.4, .5, 1); }
+  @keyframes seatIn { from { transform: scale(.8) rotate(-3deg); opacity: .3; } }
+  #podList li.none { background: var(--panel); color: var(--mist); box-shadow: inset 0 0 0 2px var(--panel-line); }
+  #podList li.none .med { filter: grayscale(.9); opacity: .4; } #podList li.none b { color: var(--mist2); } #podList li.none small { color: var(--mist2); }
+  #podList li.off { opacity: .5; }
+  #podList .lvl { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 5px; font: 400 17px/1 var(--type); color: var(--ink2); }
+  #podList .lvl span { width: 62px; text-align: right; } #podList .lvl input { width: 80px; accent-color: var(--wax2); cursor: pointer; }
+  #setup { display: grid; grid-template-columns: 1.4fr .9fr 1.5fr 1fr .8fr; gap: 14px; }
+  #setup button { min-width: 0; padding: 15px 18px 12px; text-align: left; border: 0; border-radius: 6px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--rule); color: var(--cream); font: 400 28px/1.15 var(--display); letter-spacing: .03em; cursor: pointer; transition: transform .1s, filter .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #setup button:hover { filter: brightness(1.25); } #setup button:active { transform: translateY(2px); }
+  #setup small { display: block; margin-bottom: 6px; font: 400 18px/1 var(--type); letter-spacing: .1em; color: var(--gold); }
+  #lobby .foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; font: italic 27px/1.35 var(--serif); color: var(--cream); }
+  #lobby .foot .btn { flex: none; font-size: 48px; padding: 22px 54px 16px; }
+  #choose { position: absolute; inset: 0; z-index: 46; display: none; align-items: center; justify-content: center; background: #050907d9; }
+  #choose.on { display: flex; animation: fadeIn .2s; }
+  #choose .box { width: 800px; padding: 44px 48px 48px; box-sizing: border-box; }
+  #choose h3 { margin: 0; font: 400 54px/1.1 var(--display); letter-spacing: .04em; color: var(--ink); }
+  #choose p { margin: 8px 0 24px; font: italic 25px/1.4 var(--serif); color: var(--ink2); }
+  #choose .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #choose .list button { padding: 20px 20px 16px; border: 0; border-radius: 6px; background: #1d140c0d; box-shadow: inset 0 0 0 2px var(--rule); color: var(--ink); font: 400 29px/1.2 var(--display); letter-spacing: .03em; cursor: pointer; }
+  #choose .list button.on { background: var(--brass-bg); color: var(--brass-ink); box-shadow: 0 4px 0 var(--brass-deep), 0 0 0 3px var(--ink); }
+
+  #pause { position: absolute; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #050907d9; text-align: center; }
+  #pause.on { display: flex; animation: fadeIn .25s; }
+  #pause b { font: 400 200px/1 var(--display); letter-spacing: .06em; color: #f4ead5; text-shadow: 0 8px 0 var(--wax2), 0 14px 0 #2a0a0e; }
+  #pause span { font: italic 38px/1.3 var(--serif); color: var(--gold2); }
 
   /* ---- game: the board sits full height on the left ---- */
   #boardWrap { position: absolute; left: 40px; top: 40px; width: 960px; height: 1000px; transition: filter .4s; }
@@ -154,11 +169,11 @@
   /* ---- game: the right-hand column: a paper telegram, the players' plates, the ticker ---- */
   #side { position: absolute; left: 1080px; top: 40px; width: 800px; height: 1000px; display: flex; flex-direction: column; gap: 14px; }
   #now { position: relative; height: 172px; flex: none; border-radius: 6px; background: var(--paper-bg); box-shadow: var(--paper-edge), 0 14px 30px #0009; padding: 16px 26px; box-sizing: border-box; overflow: hidden; color: var(--ink); }
-  #now .meta { display: flex; justify-content: space-between; font: 400 16px var(--type); letter-spacing: .14em; color: var(--ink3); }
+  #now .meta { display: flex; justify-content: space-between; font: 400 20px var(--type); letter-spacing: .14em; color: var(--ink3); }
   #now .meta b { color: var(--wax2); font-weight: 400; }
   #now .ttl { font: 400 52px/1.05 var(--display); letter-spacing: .04em; color: var(--ink); white-space: nowrap; overflow: hidden; margin-top: 8px; }
   #now .ttl em { font-style: normal; color: var(--wax2); }
-  #now .sub { font: italic 23px/1.3 var(--serif); color: var(--ink2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #now .sub { font: italic 26px/1.3 var(--serif); color: var(--ink2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #now.new .ttl { animation: nowIn .4s cubic-bezier(.3, 1.4, .5, 1); }
   @keyframes nowIn { from { transform: translateY(14px); opacity: 0; } }
   #nowClock { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 6px; background: var(--gold); transform-origin: left; display: none; }
@@ -169,8 +184,8 @@
   .plate .med { width: 76px; height: 76px; flex: none; font-size: 64px; margin-left: 6px; box-shadow: inset 0 -4px 0 #0004, 0 0 0 2px #1a0a05; }
   .plate .pn { flex: 1; min-width: 0; }
   .plate .pn b { display: block; font: 400 33px/1 var(--display); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 3px; }
-  .plate .pn small { display: block; font: italic 18px/1.25 var(--serif); color: var(--cream2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-  .plate .pn em { display: block; font: 400 14px/1.3 var(--type); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+  .plate .pn small { display: block; font: italic 21px/1.25 var(--serif); color: var(--cream2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .plate .pn em { display: block; font: 400 18px/1.2 var(--type); font-style: normal; letter-spacing: .02em; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
   .plate .hand { position: relative; width: 74px; height: 64px; flex: none; }
   .plate .hand i { position: absolute; bottom: 0; width: 30px; height: 44px; border-radius: 4px; background: var(--felt-bg); box-shadow: 0 0 0 2px var(--gold), 0 3px 6px #0008; transform-origin: 50% 120%; }
   .plate .hand b { position: absolute; right: -4px; top: -6px; font: 400 22px/1 var(--display); background: linear-gradient(var(--brass), var(--brass3)); color: var(--brass-ink); border-radius: 4px; padding: 5px 9px 2px; box-shadow: 0 0 0 2px var(--panel); }
@@ -189,7 +204,7 @@
   @keyframes plateHit { 30% { box-shadow: inset 0 0 0 2px #fff, 0 0 60px #fff; } }
   #log { flex: 1; min-height: 0; border-radius: 6px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--panel-line); padding: 14px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; overflow: hidden; position: relative; }
   #log::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px; background: linear-gradient(var(--panel2), transparent); z-index: 1; pointer-events: none; border-radius: 6px 6px 0 0; }
-  #log div { flex: none; font: 400 20px/1.35 var(--type); letter-spacing: .02em; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: logIn .3s ease-out; }
+  #log div { flex: none; font: 400 23px/1.35 var(--type); color: var(--mist); animation: logIn .3s ease-out; }
   @keyframes logIn { from { opacity: 0; transform: translateY(8px); } }
   #log div:last-child { color: var(--cream); }
   #log .lg-suggest, #log .lg-accuse { color: var(--gold2); } #log .lg-pass { color: var(--mist2); } #log .lg-show { color: #8fb8ff; } #log .lg-nobody, #log .lg-wrong, #log .lg-left { color: #ff8a80; } #log .lg-win { color: var(--gold2); } #log .lg-move { color: var(--mist); }
@@ -268,20 +283,27 @@
   #banner.red div { background: var(--wax-bg); color: var(--paper); box-shadow: 0 0 0 3px #1a0a05, 0 10px 0 var(--wax-deep), 0 30px 80px #000c; }
   #banner.dark div { background: var(--paper-bg); color: var(--ink); box-shadow: var(--paper-edge-big), 0 30px 80px #000c; }
   #banner.dark div small { color: var(--wax2); }
-  #winner { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse 85% 75% at 50% 35%, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); z-index: 15; text-align: center; }
+  #winner { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(ellipse 85% 75% at 50% 35%, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%); z-index: 15; text-align: center; }
   #winner.on { display: flex; animation: fadeIn .5s ease-out; }
   #winner h2 { font: 400 26px var(--type); margin: 0; letter-spacing: .4em; color: var(--gold); animation: riseIn .5s ease-out .2s backwards; }
-  #winner h1 { font: 400 150px/1.02 var(--display); margin: 0; letter-spacing: .04em; color: #f4ead5; text-shadow: 0 6px 0 var(--wax2), 0 12px 0 #2a0a0e, 0 20px 50px #000b; width: 1760px; padding-bottom: 14px; white-space: nowrap; overflow: hidden; animation: winIn .8s cubic-bezier(.2, 1.4, .4, 1) .5s backwards; }
+  #winner h1 { font: 400 128px/1.02 var(--display); margin: 0; letter-spacing: .04em; color: #f4ead5; text-shadow: 0 6px 0 var(--wax2), 0 12px 0 #2a0a0e, 0 20px 50px #000b; width: 1760px; padding-bottom: 14px; white-space: nowrap; overflow: hidden; animation: winIn .8s cubic-bezier(.2, 1.4, .4, 1) .5s backwards; }
   @keyframes winIn { from { opacity: 0; transform: scale(.2) rotate(-6deg); } }
   #winCards { display: flex; gap: 36px; justify-content: center; margin: 10px 0 0; perspective: 1200px; }
   #winCards .ccard { animation: flipIn .8s cubic-bezier(.2, 1.2, .4, 1) backwards; }
   #winCards .ccard:nth-child(1) { animation-delay: 1.1s; } #winCards .ccard:nth-child(2) { animation-delay: 1.6s; } #winCards .ccard:nth-child(3) { animation-delay: 2.1s; }
   @keyframes flipIn { from { opacity: 0; transform: rotateY(180deg) scale(.6); } }
-  #winSay { font: italic 40px/1.3 var(--serif); color: var(--cream); animation: riseIn .6s ease-out 2.7s backwards; margin: 8px 0 0; }
+  #winSay { font: italic 32px/1.35 var(--serif); color: var(--cream); width: 740px; animation: riseIn .6s ease-out 2.7s backwards; margin: 8px 0 0; }
+  #winMid { display: flex; align-items: center; justify-content: center; gap: 60px; }
+  #winMid > div:first-child { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #winTrail { width: 800px; padding: 22px 26px 18px; box-sizing: border-box; border-radius: 8px; background: var(--panel2); box-shadow: inset 0 0 0 2px var(--rule); text-align: left; animation: riseIn .6s ease-out 2.9s backwards; }
+  #winTrail:empty { display: none; }
+  #winTrail h4 { margin: 0; font: 400 32px/1 var(--display); letter-spacing: .05em; color: var(--gold2); }
+  #winTrail p { margin: 6px 0 10px; font: italic 20px/1.35 var(--serif); color: var(--cream2); }
+  #winTrail svg { display: block; width: 100%; }
   #winAll { display: flex; gap: 14px; justify-content: center; animation: riseIn .5s ease-out 3.1s backwards; flex-wrap: wrap; width: 1700px; }
   #winAll div { display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; background: #ffffff12; box-shadow: 0 0 0 3px var(--c2); font: 400 28px/1 var(--display); letter-spacing: .04em; color: var(--cream); }
   #winAll div .med { width: 46px; height: 46px; font-size: 38px; }
-  #winAll div small { font: 400 15px var(--type); letter-spacing: .08em; opacity: .85; }
+  #winAll div small { font: 400 19px var(--type); opacity: .85; }
   #winAll div.win { background: var(--brass-bg); color: var(--brass-ink); }
   #winAwards { display: flex; gap: 22px; justify-content: center; margin-top: 6px; }
   #winAwards:empty { display: none; }
@@ -290,13 +312,14 @@
   @keyframes awIn { from { opacity: 0; transform: translateY(60px) scale(.7); } }
   #winAwards small { display: block; font: 400 16px/1 var(--type); letter-spacing: .2em; color: var(--wax2); }
   #winAwards b { display: block; font: 400 44px/1.1 var(--display); letter-spacing: .03em; white-space: nowrap; overflow: hidden; padding-top: 6px; }
-  #winAwards i { display: block; margin-top: 3px; font: italic 18px/1.3 var(--serif); color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #winAwards i { display: block; margin-top: 3px; font: italic 20px/1.3 var(--serif); color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #winNext { display: flex; gap: 20px; align-items: center; justify-content: center; margin-top: 6px; animation: fadeIn .6s ease-out 4.6s backwards; }
-  #winNext p { font: 400 20px/1.4 var(--type); letter-spacing: .02em; margin: 0; color: var(--cream2); }
+  #winNext p { font: 400 23px/1.4 var(--type); letter-spacing: .02em; margin: 0; color: var(--cream2); }
   #winNext .btn { font-size: 32px; padding: 14px 40px 10px; }
   .confetti { position: absolute; top: -40px; width: 18px; height: 30px; animation: fall linear infinite; z-index: 16; pointer-events: none; border-radius: 3px; }
   @keyframes fall { to { transform: translateY(1200px) rotate(720deg); } }
   #tools { position: absolute; right: 220px; bottom: 22px; width: 760px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #tools.low { right: 60px; bottom: auto; top: 20px; }
   #tools.show, #tools:focus-within { opacity: 1; pointer-events: auto; }
   #tools .chip { font-size: 15px; padding: 8px 14px 6px; color: var(--gold2); background: var(--plaque-bg); box-shadow: 0 3px 0 #0a0806, inset 0 0 0 1px var(--rule); }
   #tools .chip:hover { background: var(--plaque-bg); filter: brightness(1.15); }
@@ -343,16 +366,20 @@
   </section>
 
   <section class="screen" id="lobby">
-    <div class="head"><div class="logo small"><div class="mk" data-logo></div><b data-title></b></div></div>
     <div class="join paper">
-      <h3>Scan to join</h3>
+      <h3>SCAN TO JOIN</h3>
       <img class="qrbig" id="qr" alt="QR code to join">
-      <div class="or">or go to <b id="joinUrl"></b><br>and enter the room code</div>
+      <div class="or">or go to <b id="joinUrl"></b><br>and type the code</div>
       <div class="code" id="codeBig"></div>
-      <div class="tip">2 to 6 players, one phone each. Pick your suspect on your phone.<br>Your cards and your detective notebook stay on your phone.</div>
+      <div class="tip">Your cards and your notebook stay on your phone. Keep them to yourself.</div>
     </div>
-    <div class="pods dark"><h4><span>PLAYERS <small id="podHead"></small></span><span class="bots"><button class="chip" id="btnBot">+ ADD A BOT</button><button class="chip dim" id="btnUnbot" style="display:none">− REMOVE A BOT</button></span></h4><ul id="podList"></ul></div>
-    <div class="setup paper" id="setup"></div>
+    <div class="main">
+      <div class="hero"><div class="mk" data-logo></div><div><b data-title></b><p id="lobbyStory"></p></div></div>
+      <div class="steps"><div><i>1</i>Roll and walk to a room</div><div><i>2</i>Suggest who did it, and how</div><div><i>3</i>See a card. Cross it off</div><div><i>4</i>Be sure, then accuse</div></div>
+      <div class="pods"><h4><span id="podHead"></span><span class="bots"><button class="chip" id="btnUnbot" style="display:none">− Remove a bot</button><button class="chip" id="btnBot">+ Add a bot</button></span></h4><ul id="podList"></ul></div>
+      <div id="setup"></div>
+      <div class="foot"><span id="lobbyNote"></span><button class="btn" id="btnStart">Start the game</button></div>
+    </div>
   </section>
 
   <section class="screen" id="game">
@@ -368,15 +395,18 @@
   <div class="panel" id="sugg"><div class="pin"><div class="tab" id="suggTab">SUGGESTION</div><h2 id="suggHead"></h2><div class="cards" id="suggCards"></div><div class="say" id="suggSay"></div><div class="asks" id="suggAsks"></div><div class="verdict" id="suggVerdict"></div></div></div>
   <div class="panel" id="acc"><div class="pin"><div class="tab">AN ACCUSATION</div><h2 id="accHead"></h2><div class="say" id="accSay"></div><div class="cards" id="accCards"></div><div class="env" id="accEnv"><div class="e"></div><div class="t">CONFIDENTIAL</div></div><div class="after" id="accAfter"></div></div><div class="stamp" id="accStamp"></div></div>
   <div id="intro"><div class="in"><h3 id="introKicker"></h3><h1 id="introTitle"></h1><div class="story" id="introStory"></div><div class="row" id="introRow"></div><div class="cast" id="introCast"></div><p class="go">Your cards are on your phone. Keep them to yourself. <span style="opacity:.7">(Click to skip)</span></p></div></div>
-  <div id="winner" class="inlay"><h2 id="winSub"></h2><h1 id="winName"></h1><div id="winCards"></div><p id="winSay"></p><div id="winAll"></div><div id="winAwards"></div><div id="winNext"></div></div>
+  <div id="winner"><h2 id="winSub"></h2><h1 id="winName"></h1><div id="winMid"><div><div id="winCards"></div><p id="winSay"></p></div><div id="winTrail"></div></div><div id="winAll"></div><div id="winAwards"></div><div id="winNext"></div></div>
+  <div id="pause"><b>PAUSED</b><span id="pauseBy"></span></div>
   <div id="banner"><div></div></div>
   <div id="flash"></div>
   <button id="btnQr">JOIN CODE</button>
   <div id="qrBig"><div class="in"><h3>SCAN TO GET BACK IN</h3><img id="qrBigImg" alt="QR code to join"><div class="u">or go to <b id="qrUrl"></b></div><div class="code" id="qrCode"></div><p>Join with the same name you had and your seat, cards and notebook are waiting. Click anywhere to close.</p></div></div>
+  <div id="choose"><div class="box paper"></div></div>
   <div id="offline">Reconnecting…</div>
   <div id="soundTip">The game just updated itself. Click or press any key to turn the sound back on.</div>
   <div id="tools">
     <button class="chip" id="btnSkip" style="display:none">Skip the intro</button>
+    <button class="chip" id="btnPause" style="display:none">Pause</button>
     <button class="chip" id="btnSave" style="display:none">Save game</button>
     <button class="chip" id="btnEnd" style="display:none">End game</button>
     <button class="chip" id="btnSound">Sound: on</button>
@@ -420,7 +450,10 @@
     $('#btnSave').style.display = id === 'game' && S && S.phase !== 'gameOver' ? '' : 'none';
     $('#btnEnd').style.display = id === 'game' && S && S.phase !== 'gameOver' ? '' : 'none';
     $('#btnSkip').style.display = id === 'game' && S && S.phase === 'intro' ? '' : 'none';
-    $('#btnQr').classList.toggle('on', id === 'game' && !!S);
+    $('#btnPause').style.display = $('#btnEnd').style.display;
+    $('#btnPause').textContent = S && S.paused ? 'Resume' : 'Pause';
+    $('#tools').classList.toggle('low', id === 'lobby');
+    $('#btnQr').classList.toggle('on', id === 'game' && !!S && S.phase !== 'gameOver');
     if (id !== 'game') $('#qrBig').classList.remove('on');
   }
 
@@ -623,8 +656,10 @@
     applyLook();
     if (has.lobby) { $('#banner').classList.remove('on', 'out'); }
     if (has.restored) banner('WE’RE BACK!', 2600, 'dark', 'RIGHT WHERE WE LEFT OFF');
-    if (s.phase === 'lobby') { show('lobby'); hideWinner(); hidePanels(); renderLobby(s); boardFor = null; if (has.joined) sfx.join(); return; }
-    show('game');
+    if (s.phase === 'lobby') { $('#pause').classList.remove('on'); show('lobby'); hideWinner(); hidePanels(); renderLobby(s); boardFor = null; if (has.joined) sfx.join(); return; }
+    show('game'); closeChoose();
+    $('#pause').classList.toggle('on', !!s.paused);
+    $('#pauseBy').textContent = s.captain ? nameOf(s.captain) + ' can carry on from their phone' : 'The clocks are stopped';
     renderGame(s, fresh, has);
     if (s.phase === 'gameOver') winnerScreen(s, has); else hideWinner();
   }
@@ -635,36 +670,57 @@
     if ($('#codeBig').textContent !== s.code) $('#codeBig').innerHTML = s.code.split('').map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
     var src = '/qr.svg?u=' + encodeURIComponent(location.origin + '/?code=' + s.code);
     if ($('#qr').getAttribute('src') !== src) $('#qr').setAttribute('src', src);
-    $('#podHead').textContent = '· ' + s.players.length + ' OF ' + s.maxPlayers;
+    $('#podHead').textContent = 'SUSPECTS (' + s.players.length + ' OF ' + s.maxPlayers + ' PLAYING)';
     $('#btnBot').style.display = s.players.length < s.maxPlayers ? '' : 'none';
     $('#btnUnbot').style.display = s.players.some(function (p) { return p.bot; }) ? '' : 'none';
-    F.morph($('#podList'), s.players.length
-      ? s.players.map(function (p) { return '<li data-key="p' + p.id + p.suspect + '" class="' + (p.on ? '' : 'off') + '">' + med(p.suspect) + esc(p.name) + (p.bot ? '<span class="tag">BOT</span>' : '') + '<span class="as">as ' + esc(sName(p.suspect)) + '</span>' + (p.bot ? botSlider(p) : '') + '</li>'; }).join('')
-      : '<li class="none">Nobody yet. Scan the code to join.</li>');
-    var st = s.settings, th = s.themes.filter(function (t) { return t.id === st.theme; })[0];
-    var h = '<h4>SET UP THE CASE</h4>';
-    h += '<div class="opt"><label>BOARD</label><div class="chips">' + s.themes.map(function (t) { return '<button class="chip' + (st.theme === t.id ? ' on' : '') + '" data-a="theme" data-v="' + esc(t.id) + '">' + esc(t.name) + (t.adult ? ' · 18+' : '') + '</button>'; }).join('') + '<button class="chip" data-a="casts">My casts…</button></div></div>';
-    h += '<div class="story" data-key="story">' + esc(s.theme.story) + '</div>';
-    h += '<div class="opt"><label>DICE</label><div class="chips">' + s.diceChoices.map(function (v) { return '<button class="chip' + (st.dice === v ? ' on' : '') + '" data-a="dice" data-v="' + v + '">' + (v === 2 ? 'Two dice' : 'One die') + '</button>'; }).join('') + '</div><small>Two like today’s edition, one like the vintage classic.</small></div>';
-    var NOTE = { basic: 'Your cards and what you’re shown', full: 'Also who couldn’t disprove', off: 'Blank: you write it all' };
-    h += '<div class="opt"><label>NOTEBOOK</label><div class="chips">' + s.noteChoices.map(function (v) { return '<button class="chip' + (st.notes === v ? ' on' : '') + '" data-a="notes" data-v="' + v + '">' + NOTE[v] + '</button>'; }).join('') + '</div></div>';
-    h += '<div class="opt"><label>TURN CLOCK</label><div class="chips">' + s.turnChoices.map(function (v) { return '<button class="chip' + (st.turnSecs === v ? ' on' : '') + '" data-a="turnSecs" data-v="' + v + '">' + (v ? v + 's' : 'Off') + '</button>'; }).join('') + '</div><small>A clock on every move and every card you show.</small></div>';
-    var n = s.players.length, ok = n >= s.minPlayers, cap = s.captain ? nameOf(s.captain) : null;
-    h += '<div class="go"><div class="grow">' + (ok ? 'Everyone in? Start here' + (cap ? ', or ' + esc(cap) + ' can from their phone' : '') + '.' : 'Waiting for at least ' + s.minPlayers + ' players. Short a few? Add a bot.') + '</div><button class="btn" data-a="start"' + (ok ? '' : ' disabled') + '>Start the game</button></div>';
-    F.morph($('#setup'), h);
-    void th;
+    F.morph($('#podList'), s.theme.suspects.map(function (x, i) {
+      var p = s.players.filter(function (q) { return q.suspect === i; })[0], c = SC[i];
+      if (!p) return '<li class="none" data-key="n' + i + '">' + med(i) + '<b>OPEN</b><small>' + esc(x.name) + '</small></li>';
+      return '<li data-key="p' + p.id + i + '" class="in' + (p.on ? '' : ' off') + '" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' + med(i) + '<b>' + esc(p.name) + '</b><small>' + esc(x.name) + '</small>' + (p.bot ? botSlider(p) : '') + '</li>';
+    }).join(''));
+    $('#podList').querySelectorAll('li b').forEach(function (b) { F.fit(b, 20); });
+    $('#lobbyStory').textContent = s.theme.story;
+    var st = s.settings, tile = function (a, label, val) { return '<button data-a="' + a + '" data-key="t' + a + '"><small>' + label + '</small>' + esc(val) + '</button>'; }, SHORT = { basic: 'What you see', full: 'What you see and hear', off: 'Nothing' };
+    F.morph($('#setup'), tile('theme', 'BOARD', s.theme.name + (s.theme.adult ? ' · 18+' : '')) + tile('dice', 'DICE', st.dice === 2 ? 'Two dice' : 'One die') + tile('notes', 'NOTEBOOK FILLS IN', SHORT[st.notes]) + tile('turnSecs', 'TURN CLOCK', st.turnSecs ? st.turnSecs + ' seconds' : 'Off') + tile('casts', 'MY CASTS', 'Edit…'));
+    var ok = s.players.length >= s.minPlayers, cap = s.captain ? nameOf(s.captain) : null;
+    $('#lobbyNote').textContent = ok ? 'Everyone in? Start here' + (cap ? ', or ' + cap + ' can from their phone' : '') + '.' : 'Two players and you can start. Short a few? Add a bot.';
+    $('#btnStart').disabled = !ok;
+    if (choosing) paintChoose();
   }
+  var NOTE = { basic: 'Your cards and what you’re shown', full: 'Also who couldn’t disprove', off: 'Blank: you write it all' };
+  $('#btnStart').onclick = function () { sfx.unlock(); if (conn) conn.send({ t: 'h', a: 'start' }); };
   $('#setup').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-a]'); if (!b || !conn) return;
-    var a = b.getAttribute('data-a'), v = b.getAttribute('data-v');
-    if (a === 'start') { sfx.unlock(); conn.send({ t: 'h', a: 'start' }); }
-    else if (a === 'casts') F.openEditor({ onChange: function (c) { conn.send({ t: 'h', a: 'custom', custom: c }); } });
-    else if (a === 'dice' || a === 'turnSecs') { var m = {}; m[a] = Number(v); conn.send(Object.assign({ t: 'h', a: 'settings' }, m)); }
-    else { var m2 = {}; m2[a] = v; conn.send(Object.assign({ t: 'h', a: 'settings' }, m2)); }
+    var a = b.getAttribute('data-a');
+    if (a === 'casts') F.openEditor({ onChange: function (c) { conn.send({ t: 'h', a: 'custom', custom: c }); } });
+    else { choosing = a; paintChoose(); $('#choose').classList.add('on'); }
   });
+
+  /* ---- one setting at a time: its choices, big enough to read from the couch ---- */
+  var choosing = null;
+  function choices(a) {
+    var s = S, cur = s.settings[a], list = function (l, name) { return l.map(function (v) { return { v: v, label: name(v), on: v === cur }; }); };
+    if (a === 'theme') return ['BOARD', 'The same game with a different house, cast and weapons.', s.themes.map(function (t) { return { v: t.id, label: t.name + (t.adult ? ' · 18+' : ''), on: t.id === cur }; })];
+    if (a === 'dice') return ['DICE', 'Two, like today’s edition, or one, like the vintage classic.', list(s.diceChoices, function (v) { return v === 2 ? 'Two dice' : 'One die'; })];
+    if (a === 'notes') return ['THE NOTEBOOK FILLS IN', 'How much of everyone’s detective notes the game writes for them.', list(s.noteChoices, function (v) { return NOTE[v]; })];
+    return ['TURN CLOCK', 'A clock on every move and every card to show. When it runs out, the game does it for you.', list(s.turnChoices, function (v) { return v ? v + ' seconds' : 'Off'; })];
+  }
+  function paintChoose() {
+    var c = choices(choosing);
+    F.morph($('#choose .box'), '<h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p><div class="list">' + c[2].map(function (x, i) { return '<button data-i="' + i + '" class="' + (x.on ? 'on' : '') + '">' + esc(x.label) + '</button>'; }).join('') + '</div>');
+  }
+  function closeChoose() { choosing = null; $('#choose').classList.remove('on'); }
+  $('#choose').addEventListener('click', function (e) {
+    if (e.target === this) return closeChoose();
+    var b = e.target.closest('button[data-i]'); if (!b || !conn) return;
+    var m = { t: 'h', a: 'settings' }; m[choosing] = choices(choosing)[2][Number(b.getAttribute('data-i'))].v; conn.send(m);
+    closeChoose();
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChoose(); });
+
   // Each bot's difficulty: a slider on its row, sent when let go.
-  var BOT_LEVELS = ['ROOKIE', 'EASY', 'NORMAL', 'HARD', 'EXPERT'];
-  function botSlider(p) { var v = p.level || 3; return '<span class="lvl" data-key="lv" title="How good this bot is"><b>' + BOT_LEVELS[v - 1] + '</b><input type="range" min="1" max="5" step="1" value="' + v + '" data-bot="' + p.id + '" aria-label="' + esc(p.name) + ' difficulty"></span>'; }
+  var BOT_LEVELS = ['Rookie', 'Easy', 'Normal', 'Hard', 'Expert'];
+  function botSlider(p) { var v = p.level || 3; return '<span class="lvl" data-key="lv" title="How good this bot is"><span>' + BOT_LEVELS[v - 1] + '</span><input type="range" min="1" max="5" step="1" value="' + v + '" data-bot="' + p.id + '" aria-label="' + esc(p.name) + ' difficulty"></span>'; }
   $('#podList').addEventListener('input', function (e) { var i = e.target.closest('input[data-bot]'); if (i) i.previousElementSibling.textContent = BOT_LEVELS[i.value - 1]; });
   $('#podList').addEventListener('change', function (e) { var i = e.target.closest('input[data-bot]'); if (i && conn) { conn.send({ t: 'h', a: 'botLevel', id: i.getAttribute('data-bot'), level: Number(i.value) }); i.blur(); } });
   $('#btnBot').onclick = function () { if (conn) conn.send({ t: 'h', a: 'addBot' }); };
@@ -811,12 +867,12 @@
       bar.classList.add('on'); bar.classList.toggle('hot', c.left < 10000);
       bar.style.transition = 'none'; bar.style.transform = 'scaleX(' + (c.left / c.len) + ')';
       void bar.offsetWidth;
-      bar.style.transition = 'transform ' + (c.left / 1000) + 's linear'; bar.style.transform = 'scaleX(0)';
+      if (!s.paused) { bar.style.transition = 'transform ' + (c.left / 1000) + 's linear'; bar.style.transform = 'scaleX(0)'; }
     } else bar.classList.remove('on');
   }
   setInterval(function () {
     if (!S || !S.game) return;
-    var ms = S.game.elapsed + (S.phase === 'gameOver' ? 0 : Date.now() - gotAt);
+    var ms = S.game.elapsed + (S.phase === 'gameOver' || S.paused ? 0 : Date.now() - gotAt);
     $('#nowTime').textContent = F.clock(ms);
   }, 500);
 
@@ -965,9 +1021,11 @@
     F.fit($('#winName'), 70);
     $('#winCards').innerHTML = sol ? F.cardHtml(t, sol.s, { size: 'lg' }) + F.cardHtml(t, sol.w, { size: 'lg' }) + F.cardHtml(t, sol.r, { size: 'lg' }) : '';
     $('#winSay').textContent = sol ? 'It was ' + cardSay(sol.s, sol.w, sol.r) : '';
+    var chart = F.trailChart(s, 1500, 540, 2.1);
+    $('#winTrail').innerHTML = chart ? '<h4>HOW CLOSE WAS EVERYONE?</h4><p>Cards each detective still had to suspect. At 3, it’s solved. ' + esc(F.crackedText(s)) + '</p>' + chart : '';
     $('#winAll').innerHTML = g.order.map(function (id) {
       var p = g.players[id], c = SC[p.suspect];
-      var note = id === g.winner ? 'SOLVED IT' : p.left ? 'LEFT' : p.out ? 'WRONG ACCUSATION' : F.plural(p.stats.suggest, 'suggestion') + ' · ' + F.plural(p.stats.shown, 'card') + ' shown';
+      var note = id === g.winner ? 'SOLVED IT' : p.left ? 'LEFT' : p.out ? 'WRONG ACCUSATION' : p.stats.suggest + ' asked · ' + p.stats.shown + ' shown';
       return '<div class="' + (id === g.winner ? 'win' : '') + '" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' + med(p.suspect) + esc(nameOf(id)) + ' <small>' + esc(note) + '</small></div>';
     }).join('');
     $('#winAwards').innerHTML = (g.awards || []).map(function (a) { return '<div class="aw"><small>' + esc(a.title) + '</small><b>' + esc(a.name) + '</b><i>' + esc(a.note) + '</i></div>'; }).join('');
@@ -1001,6 +1059,7 @@
   $('#btnSound').onclick = function () { var m = !sfx.isMuted(); sfx.mute(m); this.textContent = 'Sound: ' + (m ? 'off' : 'on'); };
   $('#btnFull').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
   addEventListener('keydown', function (e) { if ((e.key === 'f' || e.key === 'F') && !e.target.closest('input')) $('#btnFull').click(); });
+  $('#btnPause').onclick = function () { if (conn && S) conn.send({ t: 'h', a: 'pause', on: !S.paused }); };
   $('#btnSave').onclick = function () {
     if (!conn) return;
     F.dialog({ title: 'SAVE THIS GAME?', text: 'It’s kept on this computer. Pick it up any time from the start screen: everyone joins with the same name and gets their cards and notebook back.', input: { placeholder: 'Name it (optional)', maxlength: 30 }, buttons: [{ label: 'Save', kind: 'pri', value: true }, { label: 'Cancel', kind: 'ghost', value: false }] })

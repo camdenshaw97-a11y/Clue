@@ -90,6 +90,13 @@ file (`decor.js` holds the skins and the furniture).
   weapons, places you all know as the rooms. Saved on that computer; Save to file / Load from file
   moves them between computers. Anything you leave blank keeps the classic card.
 
+## Admin controls
+
+Any phone can open **≡**, then **Admin controls**, and unlock them with a PIN: pause, play or end a
+turn for someone, open the case file, rename or kick a player, make someone else captain, or end the
+game. Set the PIN as `ADMIN_PIN` on the server (on Render: Environment). It is never in the code,
+and with none set the panel stays locked.
+
 ## The TV
 
 The board, every piece walking square by square, the dice, who's up and what they're doing, each
@@ -125,6 +132,7 @@ sealed copy of the game and everyone carries on.
 - `icons.js`: the Mansion cast's card art: portraits, the weapons on a stormy sky, top-down rooms.
 - `style.css`: the look shared by both pages (the detective's desk: felt, paper, brass, wax) and the fonts.
 - `tv.html`, `index.html`: the TV and the phones. `editor.js`: the TV's cast editor.
-- `test/play.js`: `npm test` plays games against a real server and checks the rules.
+- `admin.js`: the server half of the admin panel. `party.js`: the phone half, with the menu, sheets and pause screen. Both are the same file in every earlier game.
+- `test/`: `npm test` plays games against a real server and checks the rules (`play.js`), then the admin panel, pausing and the recap (`admin.js`).
 
 Every change goes in `CHANGELOG.md` with a version bump (the version shows on both start screens).

@@ -29,7 +29,7 @@
   .card.dark[data-tab]::before { background: var(--gold); color: var(--ink); }
   .card.dark.private { box-shadow: inset 0 0 0 1px var(--rule), inset 0 0 0 5px var(--panel), inset 0 0 0 6px var(--gold), 0 10px 30px #0008; }
   .card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px; padding: 2px 2px 6px; border-bottom: 2px solid var(--ink); font: 400 22px/1 var(--display); letter-spacing: .06em; color: var(--ink); white-space: nowrap; }
-  .card h3 small { font: 400 10px/1.3 var(--type); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); text-align: right; white-space: normal; max-width: 60%; }
+  .card h3 small { font: 400 12px/1.3 var(--type); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); text-align: right; white-space: normal; max-width: 60%; }
   .card h3 small.hot { color: var(--wax2); }
   .card.dark h3 { border-bottom: 1px solid var(--rule); color: var(--gold2); }
   .card.dark h3 small { color: var(--mist); }
@@ -51,7 +51,7 @@
   .btn.ghost:active:not(:disabled), .btn.ghost[data-fx-press]:not(:disabled) { box-shadow: inset 0 0 0 1px var(--rule); }
   .card.dark .btn.ghost { color: var(--cream2); }
   .btn.sm { font-size: 17px; padding: 12px 8px 9px; }
-  .btn.sm small { display: block; text-transform: none; font: 400 9px/1 var(--type); letter-spacing: .1em; margin-top: 4px; opacity: .8; }
+  .btn.sm small { display: block; text-transform: none; font: 400 11px/1 var(--type); letter-spacing: .1em; margin-top: 4px; opacity: .8; }
   .btn.big { font-size: 30px; padding: 16px 10px 12px; letter-spacing: .1em; }
   .btn:disabled { opacity: .4; cursor: default; }
   .btn.glow { animation: glow 1.6s ease-in-out infinite; }
@@ -61,7 +61,7 @@
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; width: 100%; }
   .row2 .btn, .row3 .btn { margin-top: 0; }
   .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; width: 100%; }
-  .label { font: 400 11px/1 var(--type); letter-spacing: .18em; color: var(--wax2); margin: 14px 2px 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+  .label { font: 400 12px/1 var(--type); letter-spacing: .18em; color: var(--wax2); margin: 14px 2px 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
   .story { font: italic 13px/1.5 var(--serif); color: var(--ink); margin: 0 0 10px; }
 
   /* ---- join ---- */
@@ -97,29 +97,53 @@
   #join.hascode #deskTv { display: none; }
 
   /* ---- lobby ---- */
-  .bar { display: flex; justify-content: space-between; align-items: center; font: 400 11px/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); padding: 4px 4px 12px; }
-  .bar b { color: var(--cream); font-size: 14px; font-weight: 400; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 12px; }
+  .bar-l, .bar-r { display: flex; align-items: center; min-width: 0; }
+  .bar-r { gap: 6px; flex: none; }
+  .bar-l .mark { width: 34px; height: 34px; margin-right: 6px; flex: none; }
+  .bar-l .words { font: 400 21px/1 var(--display); letter-spacing: .05em; color: #f4ead5; text-shadow: 0 2px 0 var(--wax2); padding-top: 3px; white-space: nowrap; }
+  @media (max-width: 349px) { .bar-l .words { display: none; } }
+  @media (max-width: 420px) { .bar-l:has(#gnp1Btn.on) .words { display: none; } }
+  .bar .pt-btn, #pt-pause .pt-btn { border-radius: 6px; }
+  .code-tag { font: 400 17px/1 var(--display); letter-spacing: .1em; padding: 10px 8px 7px 10px; border-radius: 6px; color: var(--cream); background: var(--panel); box-shadow: inset 0 0 0 1px var(--rule); }
   .susp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .susp button { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border: 0; border-radius: 5px; background: #1d140c0d; color: var(--ink); text-align: left; box-shadow: inset 0 0 0 1px var(--paper-line); transition: transform .1s, background .2s; min-height: 62px; }
   .susp button .med { width: 42px; height: 42px; flex: none; font-size: 34px; }
   .susp button span { min-width: 0; }
   .susp button b { display: block; font: 400 15px/1.05 var(--display); letter-spacing: .03em; }
-  .susp button small { display: block; font: 400 10px/1.2 var(--type); letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-top: 3px; }
+  .susp button small { display: block; font: 400 12px/1.2 var(--type); letter-spacing: .06em; text-transform: uppercase; opacity: .8; margin-top: 4px; }
   .susp button.on { background: var(--brass-bg); box-shadow: 0 3px 0 var(--brass-deep), 0 0 0 2px var(--ink); }
-  .susp button:disabled { opacity: .5; cursor: default; }
-  .setupTxt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font: 400 11px/1.6 var(--type); letter-spacing: .04em; color: var(--ink2); }
-  .setupTxt h4 { margin: 0; font: 400 11px/1.6 var(--type); letter-spacing: .12em; color: var(--wax2); }
-  .setupTxt ul { margin: 0; padding: 0; list-style: none; }
+  .susp button:disabled { cursor: default; background: var(--panel); color: var(--cream); box-shadow: inset 0 0 0 1px var(--rule); }
+  .susp button:disabled small { color: var(--gold2); opacity: 1; }
+  .susp button.open .med { opacity: .55; } .susp button.open b { opacity: .7; }
+  .susp button.off { opacity: .55; }
+  /* the case, set from the captain's phone: tiles that open a sheet each */
+  .set { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .set > * { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 11px 12px 9px; text-align: left; border: 0; border-radius: 5px; background: #1d140c0d; box-shadow: inset 0 0 0 1px var(--paper-line); color: var(--ink); }
+  .set button:active { transform: translateY(2px); }
+  .set small { font: 400 11px/1.2 var(--type); letter-spacing: .12em; color: var(--wax2); }
+  .set b { font: 400 19px/1.15 var(--display); letter-spacing: .03em; overflow-wrap: anywhere; }
+  .set .w { grid-column: 1 / -1; }
+  .share { display: flex; align-items: center; gap: 14px; }
+  .share img { width: 116px; height: 116px; flex: none; box-sizing: border-box; padding: 6px; background: #fff; border-radius: 5px; box-shadow: 0 0 0 2px var(--ink); }
+  .share > div { flex: 1; min-width: 0; }
+  .share .code { font: 400 40px/1 var(--display); letter-spacing: .12em; color: var(--gold2); }
+  .share p { margin: 4px 0 0; font: italic 13px/1.4 var(--serif); color: var(--cream2); }
+  .sbot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .sbot b { flex: 1; min-width: 0; font: 400 20px/1.1 var(--display); letter-spacing: .04em; } .sbot b small { display: block; margin-top: 3px; font: italic 13px/1.2 var(--serif); letter-spacing: 0; color: var(--cream2); }
+  .sbot input { width: 110px; accent-color: var(--gold); }
+  .trail { display: block; width: 100%; touch-action: none; }
+  .readout { min-height: 62px; margin: 6px 0 14px; font: italic 13px/1.5 var(--serif); color: var(--cream2); } .readout b { color: var(--gold2); font-style: normal; }
 
   /* ---- play ---- */
   .top { display: flex; align-items: center; gap: 12px; padding: 4px 2px 12px; }
   .top .med { width: 54px; height: 54px; font-size: 46px; flex: none; box-shadow: inset 0 -3px 0 #0004, 0 0 0 2px #1a0a05, 0 0 0 4px var(--accent); }
   .top .nm { font: 400 26px/1 var(--display); letter-spacing: .05em; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 3px; color: var(--cream); }
-  .top .nm small { display: block; font: 400 11px/1.2 var(--type); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top .nm small { display: block; font: 400 12px/1.2 var(--type); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .top .cnt { text-align: right; font: 400 30px/1 var(--display); color: var(--cream); }
   .top .cnt small { display: block; font: 400 10px/1 var(--type); letter-spacing: .12em; color: var(--mist); margin-top: 3px; }
   .say { text-align: center; padding: 6px 6px 6px; }
-  .say i { display: block; font: 400 11px/1 var(--type); letter-spacing: .2em; font-style: normal; color: var(--ink3); margin-bottom: 8px; }
+  .say i { display: block; font: 400 12px/1 var(--type); letter-spacing: .2em; font-style: normal; color: var(--ink3); margin-bottom: 8px; }
   .say b { display: block; font: 400 30px/1.05 var(--display); letter-spacing: .04em; color: var(--ink); }
   .say span { display: block; font: italic 14px/1.45 var(--serif); color: var(--ink2); margin: 6px 6px 0; }
   .say.good b { color: var(--has); } .say.bad b { color: var(--wax2); }
@@ -346,6 +370,7 @@
 <script src="/icons.js"></script>
 <script src="/common.js"></script>
 <script src="/phones.js"></script>
+<script src="/party.js"></script>
 <script>
 (function () {
   'use strict';
@@ -438,6 +463,48 @@
     b.setProperty('--bg1', L.bg[0]); b.setProperty('--bg2', L.bg[1]); b.setProperty('--bg3', L.bg[2]); b.setProperty('--accent', L.accent);
   }
 
+  /* ---- the menu, How to play, the admin panel and the pause screen (party.js) ---- */
+  function boss() { return !!(me && (me.isCaptain || (S.adm && S.adm.on))); }
+  function live() { return !!S.game && S.phase !== 'gameOver'; }
+  var P = Party({
+    state: function () { return S; }, send: send, toast: toast, version: F.VERSION,
+    id: function () { return me && me.id; }, name: function () { return me ? me.name : ''; },
+    inGame: function () { return live() && me.playing && !me.left; },
+    paused: function () { return S.paused; }, canPause: boss,
+    leaveText: 'You’re out for good, and your cards go face up on every phone so the others can still solve it.',
+    sound: { muted: sfx.isMuted, toggle: function () { sfx.mute(!sfx.isMuted()); return sfx.isMuted(); } },
+    items: function () {
+      return [
+        live() && boss() && { label: 'Pause the game', run: function () { send({ t: 'pause', on: true }); } },
+        S.game && S.game.trail && S.game.trail.length > 1 && { label: 'How close was everyone?', run: recap }
+      ];
+    },
+    help: function () {
+      var v = S ? T().victim : 'The victim';
+      return '<h4>The idea</h4><p>' + esc(v) + ' is dead. One suspect, one weapon and one room are sealed in the case file; every other card is in somebody’s hand. Work out which three nobody has, and say so first.</p>' +
+        '<h4>Your turn</h4><ol><li>Roll, then pick a room. Brass ones you reach now; for the rest you walk that way.</li><li>In a room, <b>suggest</b> a suspect and a weapon. They’re brought into the room with you.</li><li>Going round from you, the first person who holds one of the three has to show you one, in secret.</li><li>Accuse if you’re sure, or end your turn.</li></ol>' +
+        '<h4>Your notebook</h4><p>Tap a square to go from ✗ (hasn’t got it) to ✓ (has it) to ? (maybe). A card with a ✗ under everyone is in the case file.</p>' +
+        '<h4>Accusing</h4><p>Name all three on your turn, from anywhere. Right, and you win. Wrong, and you’re out, though you still show cards.</p>' +
+        '<h4>Good to know</h4><ul><li>The corner rooms have secret passages: use one instead of rolling.</li><li>If someone’s suggestion drags you into a room, you can suggest there on your turn without moving.</li><li>Name a card you hold yourself to throw people off.</li></ul>';
+    }
+  });
+  function bar(k) {
+    return '<div class="bar" data-key="bar' + k + '"><div class="bar-l"><span class="mark">' + F.LOGO + '</span>' + F.WORDS + '</div><div class="bar-r"><span class="code-tag">' + esc(S.code) + '</span>' + P.buttons() + '</div></div>';
+  }
+  // How close everyone's cards had them, suggestion by suggestion. Slide a finger across to read it.
+  function recap() {
+    var g = G(), wrap = P.sheet('<p>How many cards each detective still had to suspect, if they caught everything they saw and heard. Three left, and it’s solved.</p>' + F.trailChart(S, 350, 250, 1) + '<div class="readout">Slide a finger across to see any point.</div><div class="pt-lab">Who could have named it</div><p>' + esc(F.crackedText(S)) + '</p><p>The <b>History</b> tab now shows which card was handed over each time.</p>', 'How close was everyone?');
+    var svg = wrap.querySelector('.trail'); if (!svg) return;
+    function at(e) {
+      var b = svg.getBoundingClientRect(), L = +svg.getAttribute('data-l'), R = +svg.getAttribute('data-r'), pts = g.trail, n1 = pts[pts.length - 1].n;
+      var n = n1 * Math.max(0, Math.min(1, ((e.clientX - b.left) * 350 / b.width - L) / (R - L)));
+      var q = pts.reduce(function (a, p) { return Math.abs(p.n - n) < Math.abs(a.n - n) ? p : a; });
+      svg.querySelector('.at').setAttribute('d', 'M' + (L + (R - L) * q.n / n1) + ' 12 V224');
+      wrap.querySelector('.readout').innerHTML = '<b>' + (q.n ? 'After suggestion ' + q.n : 'The deal') + '</b><br>' + g.order.filter(player).sort(function (a, c) { return q.by[a] - q.by[c]; }).map(function (id) { return esc(pname(id)) + ' ' + q.by[id]; }).join(' · ');
+    }
+    svg.addEventListener('pointerdown', at); svg.addEventListener('pointermove', at);
+  }
+
   /* ------------------------------------------------------------- join */
   var codeIn = $('#code'), nameIn = $('#name');
   var qCode = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
@@ -488,13 +555,14 @@
     stopWaiting();
     S = null; me = null; hello = null; sess = null; ui = { tab: 'notes', chatWith: null, sheet: null, pick: null, show: null };
     F.store.del('clue.me');
-    closeSheet(true); hidePop(); joinBusy(false);
+    closeSheet(true); hidePop(); joinBusy(false); P.gone();
     show('join');
     $('#joinErr').textContent = msg || '';
     if (msg) F.shake($('#joinForm'));
   }
 
   function onMessage(m) {
+    if (P.message(m)) return;
     if (m.t === 'joined') {
       joinBusy(false); stopWaiting(); waited = false;
       sess = { code: m.code, token: m.token, name: (sess && sess.name) || nameIn.value.trim().toUpperCase(), at: Date.now() };
@@ -545,11 +613,13 @@
     if (has.restored) toast('We’re back. Right where we left off.');
     if (has.loaded) toast('Picked up where you left off. Welcome back.');
     chatPings();
-    if (S.phase === 'lobby') { closeSheet(true); hidePop(); renderLobby(); show('lobby'); return; }
+    if (S.phase === 'lobby') { closeSheet(true); hidePop(); renderLobby(); show('lobby'); paintBots(); P.refresh(); return; }
+    if (botWrap) { P.close(botWrap); botWrap = null; }
     show('play');
     if (ui.sheet && !sheetStillOk()) closeSheet();
     renderPlay(has);
     if (ui.sheet) renderSheet();
+    P.refresh();
   }
 
   /* ------------------------------------------------------------ chat bookkeeping */
@@ -575,23 +645,48 @@
   }
 
   /* ------------------------------------------------------------ lobby */
+  var LEVELS = ['Rookie', 'Easy', 'Normal', 'Hard', 'Expert'], NOTES = { basic: 'Your cards and what you’re shown', full: 'Also who couldn’t disprove', off: 'Blank: you write it all' };
   function renderLobby() {
-    var t = T();
-    var h = '<div class="bar"><span>ROOM <b>' + esc(S.code) + '</b></span><span>' + esc(me.name) + (me.isCaptain ? ' · CAPTAIN' : '') + '</span></div>';
-    h += '<div class="card" data-key="pick"><h3><span>WHO ARE YOU?</span><small class="hot">Tap to change</small></h3><div class="susp">' +
+    var t = T(), n = S.players.length, short = S.minPlayers - n;
+    var h = bar(0);
+    if (me.isCaptain) h += '<button class="btn gold big' + (short > 0 ? '' : ' glow') + '" data-a="start" data-key="start" style="margin:0 0 16px"' + (short > 0 ? ' disabled' : '') + '>' + (short > 0 ? 'Waiting for 1 more' : 'Start the game') + '</button>';
+    // One tile per suspect: whoever has it, or yours for the taking.
+    h += '<div class="card" data-key="pick"><h3><span>WHO’S WHO</span><small class="hot">' + n + ' of ' + S.maxPlayers + ' playing</small></h3><div class="susp">' +
       t.suspects.map(function (x, i) {
-        var taken = S.players.filter(function (p) { return p.suspect === i && p.id !== me.id; })[0];
-        return '<button data-a="suspect" data-s="' + i + '" class="' + (me.suspect === i ? 'on' : '') + '"' + (taken ? ' disabled' : '') + '>' + med(i) + '<span><b>' + esc(x.name) + '</b><small>' + (taken ? esc(taken.name) : me.suspect === i ? 'YOU' : i === 0 ? 'GOES FIRST' : '') + '</small></span></button>';
-      }).join('') + '</div></div>';
-    h += '<div class="card dark" data-key="players"><h3><span>PLAYERS</span><small>' + S.players.length + ' of ' + S.maxPlayers + '</small></h3><div class="who">' +
-      (S.players.length ? S.players.map(function (p) { return '<span class="' + (p.id === me.id ? 'me' : '') + (p.on ? '' : ' off') + '">' + med(p.suspect) + esc(p.name) + (p.bot ? '<span class="tag">BOT</span>' : '') + '</span>'; }).join('') : '<em>Nobody yet</em>') + '</div>';
-    h += '<p class="note">The TV picks the board and the rules. ' + (me.isCaptain ? 'You can start it from here or from the TV.' : 'The TV, or ' + esc(pname(S.captain)) + ', starts it.') + '</p>';
-    if (me.isCaptain) h += '<button class="btn gold big' + (S.players.length >= S.minPlayers ? ' glow' : '') + '" data-a="start"' + (S.players.length >= S.minPlayers ? '' : ' disabled') + '>Start the game</button>';
-    h += '</div>';
-    var st = S.settings, NOTE = { basic: 'fills in your cards and what you’re shown', full: 'also marks who couldn’t disprove', off: 'blank: you write it all' };
-    h += '<div class="card" data-key="setup"><h3><span>THE CASE</span><small>' + esc(t.name) + (t.adult ? ' · 18+' : '') + '</small></h3><p class="story">' + esc(t.story) + '</p><div class="setupTxt"><div><h4>RULES</h4><ul><li>' + (st.dice === 2 ? 'two dice' : 'one die') + '</li><li>' + (st.turnSecs ? st.turnSecs + 's turn clock' : 'no turn clock') + '</li></ul></div><div><h4>NOTEBOOK</h4><ul><li>' + NOTE[st.notes] + '</li></ul></div></div></div>';
-    h += '<a class="link leaveLink" href="#" data-a="leave">Leave this room</a>';
+        var p = S.players.filter(function (q) { return q.suspect === i; })[0], mine = p && p.id === me.id, tag = !p ? 'Open' : (mine ? 'You' : p.name) + (p.bot ? ' · bot' : p.id === S.captain ? ' · captain' : '');
+        return '<button data-a="suspect" data-s="' + i + '" class="' + (mine ? 'on' : p ? (p.on ? '' : 'off') : 'open') + '"' + (p && !mine ? ' disabled' : '') + '>' + med(i) + '<span><b>' + esc(x.name) + '</b><small>' + esc(tag) + '</small></span></button>';
+      }).join('') + '</div><p class="note">Tap an open suspect to switch.' + (me.isCaptain ? '' : ' ' + esc(pname(S.captain)) + ' (or the TV) starts the game.') + '</p></div>';
+    h += caseHtml();
+    h += '<div class="card dark" data-key="share"><h3><span>BRING A FRIEND</span></h3><div class="share"><img src="/qr.svg?u=' + encodeURIComponent(joinUrl()) + '" alt="QR code to join"><div><div class="code">' + esc(S.code) + '</div><p>Scan this, or go to ' + esc(location.host) + ' and type the code.</p><button class="btn sm" data-a="share">Share the link</button></div></div></div>';
     F.morph($('#lobby'), h);
+  }
+  function joinUrl() { return location.origin + '/?code=' + S.code; }
+
+  /* ---- the case: the captain's phone sets it up, or the TV ---- */
+  function caseHtml() {
+    var st = S.settings, t = T(), bots = S.players.filter(function (p) { return p.bot; }).length;
+    function tile(k, label, val, wide) { return (me.isCaptain ? '<button data-a="set" data-v="' + k + '"' : '<div') + (wide ? ' class="w"' : '') + ' data-key="tl' + k + '"><small>' + label + '</small><b>' + esc(val) + '</b>' + (me.isCaptain ? '</button>' : '</div>'); }
+    return '<div class="card" data-key="setup"><h3><span>THE CASE</span>' + (me.isCaptain ? '<small class="hot">Tap to change</small>' : '') + '</h3><p class="story">' + esc(t.story) + '</p><div class="set">' +
+      tile('theme', 'BOARD', t.name + (t.adult ? ' · 18+' : ''), true) + tile('dice', 'DICE', st.dice === 2 ? 'Two dice' : 'One die') + tile('turnSecs', 'TURN CLOCK', st.turnSecs ? st.turnSecs + ' seconds' : 'Off') +
+      tile('notes', 'NOTEBOOK FILLS IN', NOTES[st.notes], true) + tile('bots', 'BOTS', bots || 'None', true) + '</div></div>';
+  }
+  function openSet(k) {
+    var st = S.settings, one = function (v) { var o = { t: 'h', a: 'settings' }; o[k] = v; send(o); };
+    if (k === 'theme') return P.choose('Board', S.themes.map(function (t) { return { v: t.id, label: t.name + (t.adult ? ' · 18+' : '') }; }), st.theme, one, 'The same game with a different house, cast and weapons. Write your own on the TV: My casts.');
+    if (k === 'dice') return P.choose('Dice', S.diceChoices.map(function (v) { return { v: v, label: v === 2 ? 'Two dice' : 'One die' }; }), st.dice, one, 'Two, like today’s edition, or one, like the vintage classic.');
+    if (k === 'notes') return P.choose('The notebook fills in', S.noteChoices.map(function (v) { return { v: v, label: NOTES[v] }; }), st.notes, one, 'How much of everyone’s detective notes the game writes for them.');
+    if (k === 'turnSecs') return P.choose('Turn clock', S.turnChoices.map(function (v) { return { v: v, label: v ? v + ' seconds' : 'Off' }; }), st.turnSecs, one, 'A clock on every move and every card to show. When it runs out, the game does it for you.');
+    botWrap = P.sheet('', 'Bots');
+    botWrap.addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b && !b.disabled) send(b.getAttribute('data-s') === 'bot' ? { t: 'h', a: 'addBot' } : { t: 'h', a: 'removeBot', id: b.getAttribute('data-v') }); });
+    botWrap.addEventListener('change', function (e) { var i = e.target.closest('[data-lv]'); if (i) send({ t: 'h', a: 'botLevel', id: i.getAttribute('data-lv'), level: Number(i.value) }); });
+    paintBots();
+  }
+  var botWrap = null;
+  function paintBots() {
+    if (!botWrap || !botWrap.isConnected) { botWrap = null; return; }
+    if (!me.isCaptain) { P.close(botWrap); botWrap = null; return; }
+    F.morph(botWrap.querySelector('.pt-body'), '<p>Bots fill out a small table and keep a proper notebook. The slider is how good they are at it.</p>' + S.players.filter(function (p) { return p.bot; }).map(function (p) { var v = p.level || 3; return '<div class="sbot" data-key="b' + p.id + '"><b>' + esc(p.name) + '<small>' + esc(sName(p.suspect)) + ' · ' + LEVELS[v - 1] + '</small></b><input type="range" min="1" max="5" step="1" value="' + v + '" data-lv="' + p.id + '" aria-label="How good ' + esc(p.name) + ' is"><button type="button" class="pt-b sm no" data-s="unbot" data-v="' + p.id + '">Remove</button></div>'; }).join('') +
+      '<button type="button" class="pt-b hi" data-s="bot" style="margin-top:14px"' + (S.players.length >= S.maxPlayers ? ' disabled' : '') + '>Add a bot</button>');
   }
 
   /* ------------------------------------------------------------- play */
@@ -601,12 +696,12 @@
 
   function renderPlay(has) {
     var g = G(), c = SC[me.suspect], mine = g.players[me.id];
-    var h = '<div class="top">' + med(me.suspect) + '<div class="nm">' + esc(me.name) + '<small>' + esc(sName(me.suspect)) + (mine ? ' · ' + esc(me.left ? 'left the game' : me.out ? 'out · still shows cards' : whereIs(mine.suspect)) : '') + '</small></div><div class="cnt">' + (me.hand ? me.hand.length : 0) + '<small>CARDS</small></div></div>';
+    var h = bar(1) + '<div class="top">' + med(me.suspect) + '<div class="nm">' + esc(me.name) + '<small>' + esc(sName(me.suspect)) + (mine ? ' · ' + esc(me.left ? 'left the game' : me.out ? 'out · still shows cards' : whereIs(mine.suspect)) : '') + '</small></div><div class="cnt">' + (me.hand ? me.hand.length : 0) + '<small>CARDS</small></div></div>';
     void c;
     // The top card is always the same height, so the tabs and buttons below never move.
     h += S.phase === 'gameOver' ? mainCard(has) : mainCard(has).replace('<div class="card', '<div class="card main');
     if (me.playing && me.hand) h += tabs();
-    h += '<a class="link leaveLink" href="#" data-a="leave">' + (S.phase === 'gameOver' || me.out || me.left || !me.playing ? 'Leave this room' : 'Leave the game') + '</a>';
+
     F.morph($('#play'), h);
     feel(has);
   }
@@ -614,6 +709,7 @@
   function clockHtml() {
     var c = G().clock;
     if (!c) return '';
+    if (S.paused) return '<div class="clock"><i style="transform:scaleX(' + (c.left / c.len).toFixed(3) + ')" data-key="clkHeld"></i></div>';
     return '<div class="clock' + (c.left < 10000 ? ' hot' : '') + '"><i style="transform:scaleX(' + (c.left / c.len).toFixed(3) + ');transition:transform ' + (c.left / 1000).toFixed(1) + 's linear" data-live data-key="clk' + c.what + Math.round(c.len) + '"></i></div>';
   }
   function asksHtml(sg) {
@@ -740,6 +836,7 @@
     var mineAw = (g.awards || []).filter(function (a) { return a.id === me.id; });
     if (mineAw.length) h += '<div class="awards">' + mineAw.map(function (a) { return '<span class="award">' + esc(a.title) + '</span>'; }).join('') + '</div>';
     h += '<div class="ranks">' + g.order.map(function (id) { var p = g.players[id]; return '<div>' + med(p.suspect) + '<span>' + esc(pname(id)) + '</span><small class="' + (id === g.winner ? 'good' : p.left || p.out ? 'bad' : '') + '">' + (id === g.winner ? 'SOLVED IT' : p.left ? 'LEFT' : p.out ? 'WRONG ACCUSATION' : p.stats.suggest + ' SUGGESTIONS') + '</small></div>'; }).join('') + '</div>';
+    if (g.trail && g.trail.length > 1) h += '<button class="btn sm" data-a="recap">How close was everyone?</button>';
     if (me.isCaptain) h += '<button class="btn gold" data-a="lobby">Play again</button>';
     else h += '<p class="note">' + esc(pname(S.captain)) + ' or the TV can start another game.</p>';
     return h + '</div>';
@@ -823,7 +920,7 @@
     if (!list.length) h += '<p class="empty">No suggestions yet.</p>';
     list.forEach(function (x) {
       var parts = x.passes.map(function (p) { return '<span class="x">' + esc(p === me.id ? 'you' : pname(p)) + ' ✗</span>'; });
-      if (x.shower) parts.push('<span class="y">' + esc(x.shower === me.id ? 'you' : pname(x.shower)) + ' showed a card</span>');
+      if (x.shower) parts.push('<span class="y">' + esc(x.shower === me.id ? 'you' : pname(x.shower)) + ' showed ' + (x.card ? esc(cname(x.card)) : 'a card') + '</span>');
       if (x.nobody) parts.push('<span class="n">nobody could disprove it</span>');
       if (seenBy[x.n] && x.by === me.id) parts.push('<span class="me">you saw: ' + esc(cname(seenBy[x.n].card)) + '</span>');
       h += '<div class="hist"><div class="h1">' + med(suspectOf(x.by)) + '<span>' + esc(x.by === me.id ? 'You' : pname(x.by)) + ': ' + esc(say3(x.s, x.w, x.r)) + ' <small>#' + x.n + '</small></span></div><div class="h2">' + parts.join(' · ') + '</div></div>';
@@ -938,14 +1035,9 @@
       case 'suspect': { var s = Number(b.getAttribute('data-s')); send({ t: 'suspect', s: s }); F.store.set('clue.suspect', s); break; }
       case 'start': send({ t: 'h', a: 'start' }); break;
       case 'lobby': send({ t: 'h', a: 'lobby' }); break;
-      case 'leave': {
-        var g = S.game, live = g && S.phase !== 'gameOver' && me.playing && !me.left, txt;
-        if (!g) txt = 'You can join again any time.';
-        else if (!live) txt = 'You can come back to watch with the same name.';
-        else txt = 'You’re out for good, and your cards go face up on every phone so the others can still solve it.';
-        F.dialog({ title: live ? 'LEAVE THE GAME?' : 'LEAVE THIS ROOM?', text: txt, buttons: [{ label: 'Leave', kind: 'red', value: true }, { label: 'Stay', kind: 'ghost', value: false }] }).then(function (ok) { if (ok) { send({ t: 'leave' }); F.store.del('clue.me'); backToJoin(live ? 'You left the game.' : ''); } });
-        break;
-      }
+      case 'set': openSet(v); break;
+      case 'recap': recap(); break;
+      case 'share': if (navigator.share) navigator.share({ title: 'Friend Clue', url: joinUrl() }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(joinUrl()).then(function () { toast('Link copied.'); }, function () { toast(joinUrl()); }); else toast(joinUrl()); break;
       case 'tab': ui.tab = v; if (v !== 'chat') ui.chatWith = null; render([]); break;
       case 'roll': b.disabled = true; b.classList.add('spin'); sfx.shake(); buzzPhone(30); send({ t: 'roll' }); break;
       case 'passage': send({ t: 'passage' }); break;
@@ -995,7 +1087,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'chatIn') { e.preventDefault(); sendChat(); } });
 })();
 </script>
-<script>GNPhones({ key: 'clue', dock: '.view.on .top, .view.on .bar > :first-child' });</script>
+<script>GNPhones({ key: 'clue', dock: '.view.on .bar-l' });</script>
 <script src="/guide.js" data-id="clue"></script>
 </body>
 </html>

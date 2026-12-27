@@ -6,6 +6,16 @@ glance which version a screen is running.
 
 Times are Pacific.
 
+## 1.10.0 · December 26, 2026
+
+- **A new lobby**, in step with the newer games and in the same paper, brass and wax. The TV shows all six suspects with whoever is playing them, the game in four steps, and the case as tiles you click to change. The small print around the board is bigger.
+- **Admin controls.** Menu, then Admin controls, then the PIN (`ADMIN_PIN` on the server). Pause, skip the story, play or end a turn for someone, open the case file, make someone else captain, rename, kick, and block a name from coming back.
+- **Pause.** The captain, an admin or the TV can stop the clocks. Notebooks still work while it's paused, and it picks up where it was, even after a server restart.
+- **The captain's phone sets up the case**: board, dice, notebook, turn clock and bots. The TV still can.
+- **How close was everyone?** The last screen charts how many cards each detective still had to suspect after every suggestion, and says who had seen enough to name the killer, and when. History then shows which card was handed over each time.
+- Phones have a top bar with **How to play** and a menu, and a QR code and share button in the lobby. Leaving the game moved into the menu.
+- A kicked phone can no longer slip back in on its old key.
+
 ## 1.9.0 · December 26, 2026
 
 **A walkthrough for first-time hosts**
