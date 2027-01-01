@@ -6,6 +6,12 @@ glance which version a screen is running.
 
 Times are Pacific.
 
+## 1.11.0 · January 1, 2027
+
+- Game Night's launcher can now end a game that was left running. With the admin PIN, its "Manage running
+  games" panel lists the rooms open here and ends any of them. Every TV and phone in an ended room shows
+  "This game was ended" and forgets it, so the room can't come back by itself. Saved games are kept.
+
 ## 1.10.0 · December 26, 2026
 
 - **A new lobby**, in step with the newer games and in the same paper, brass and wax. The TV shows all six suspects with whoever is playing them, the game in four steps, and the case as tiles you click to change. The small print around the board is bigger.
